@@ -18,6 +18,7 @@
 		A04FCAF5E9A4674EBCD74C9D /* OAuthToken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1E542CBD38122B2909CAC9 /* OAuthToken.swift */; };
 		A3A530C82B6102C899E5B186 /* ZoomAPIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D83E66AA57B33AA686DE4F4 /* ZoomAPIClientTests.swift */; };
 		A3F70FD03B156D62255DDABC /* TextInsertionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC43DD4965A5D19654FE3F87 /* TextInsertionService.swift */; };
+		A5155AF91B6831536A1F8E43 /* ZoomUserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06EE2803FD092CE182AAA88A /* ZoomUserProfile.swift */; };
 		BB953EF0CB9E9450EE55197E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65626DFBF45A2DED3BF9F520 /* SettingsView.swift */; };
 		BCD8B7A226E05AAF96994ED2 /* LocalCallbackServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A479FB5A889BCCC36A693A6 /* LocalCallbackServer.swift */; };
 		E1E1806C09475C443E13DAAE /* ZoomQuickMeetingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A1DAD2A8D3ABB3770DDCBCA /* ZoomQuickMeetingApp.swift */; };
@@ -36,6 +37,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		06EE2803FD092CE182AAA88A /* ZoomUserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomUserProfile.swift; sourceTree = "<group>"; };
 		0F52203CB33D278D31724BFF /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
 		187BA34394067485942FD42B /* KeychainManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainManager.swift; sourceTree = "<group>"; };
 		1A479FB5A889BCCC36A693A6 /* LocalCallbackServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalCallbackServer.swift; sourceTree = "<group>"; };
@@ -102,6 +104,7 @@
 			children = (
 				2E1E542CBD38122B2909CAC9 /* OAuthToken.swift */,
 				40CBF2179F770F324452ADB6 /* ZoomMeeting.swift */,
+				06EE2803FD092CE182AAA88A /* ZoomUserProfile.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -260,6 +263,7 @@
 				95FF1488AEAB888CD4284BF5 /* ZoomAPIClient.swift in Sources */,
 				28A61FFCE249362255D9E119 /* ZoomMeeting.swift in Sources */,
 				E1E1806C09475C443E13DAAE /* ZoomQuickMeetingApp.swift in Sources */,
+				A5155AF91B6831536A1F8E43 /* ZoomUserProfile.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

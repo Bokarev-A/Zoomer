@@ -54,6 +54,27 @@ final class ZoomAPIClient {
         }
     }
 
+    func getUserProfile() async throws -> ZoomUserProfile {
+        let accessToken = try await OAuthManager.shared.getValidToken()
+        let url = baseURL.appendingPathComponent("users/me")
+        var request = URLRequest(url: url)
+        request.setValue("Bearer \(accessToken)", forHTTPHeaderField: "Authorization")
+
+        let (data, response) = try await session.data(for: request)
+        guard let http = response as? HTTPURLResponse else {
+            throw ZoomAPIError.networkError(URLError(.badServerResponse))
+        }
+        switch http.statusCode {
+        case 200:
+            guard let profile = try? JSONDecoder().decode(ZoomUserProfile.self, from: data) else {
+                throw ZoomAPIError.decodingError
+            }
+            return profile
+        case 401: throw ZoomAPIError.unauthorized
+        default: throw ZoomAPIError.serverError(http.statusCode)
+        }
+    }
+
     private func performCreateMeeting(
         topic: String,
         joinBeforeHost: Bool,

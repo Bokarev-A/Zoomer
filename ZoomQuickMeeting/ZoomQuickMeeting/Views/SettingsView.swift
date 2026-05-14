@@ -2,116 +2,265 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject private var oauthManager = OAuthManager.shared
+
+    var body: some View {
+        TabView {
+            AccountTab()
+                .tabItem { Label("Учётная запись", systemImage: "person.circle") }
+
+            MeetingTab()
+                .tabItem { Label("Параметры встречи", systemImage: "video") }
+
+            FormatTab()
+                .tabItem { Label("Формат вставки", systemImage: "text.alignleft") }
+
+            AboutTab()
+                .tabItem { Label("О программе", systemImage: "info.circle") }
+        }
+        .frame(width: 520, height: 340)
+    }
+}
+
+// MARK: - Вкладка «Учётная запись»
+
+private struct AccountTab: View {
+    @ObservedObject private var oauthManager = OAuthManager.shared
+    @AppStorage("zoom_client_id") private var clientID = "bqjf4_eHQbygxHABAHgwOQ"
+    @State private var profile: ZoomUserProfile?
+    @State private var isLoadingProfile = false
+    @State private var profileError: String?
+
+    var body: some View {
+        Form {
+            Section("Zoom аккаунт") {
+                if oauthManager.isAuthenticated {
+                    profileRow
+                    Button("Выйти из аккаунта", role: .destructive) {
+                        oauthManager.logout()
+                        profile = nil
+                    }
+                } else {
+                    Text("Вы не авторизованы")
+                        .foregroundStyle(.secondary)
+                    Button("Войти в Zoom") {
+                        Task { try? await oauthManager.startOAuthFlow() }
+                    }
+                    .buttonStyle(.borderedProminent)
+                }
+            }
+
+            Section {
+                LabeledContent("Public Client ID") {
+                    TextField("Client ID", text: $clientID)
+                        .textFieldStyle(.roundedBorder)
+                        .frame(width: 230)
+                        .font(.system(.body, design: .monospaced))
+                }
+                Text("Создайте General App на marketplace.zoom.us и вставьте Public Client ID")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } header: {
+                Text("Приложение Zoom")
+            }
+        }
+        .formStyle(.grouped)
+        .task(id: oauthManager.isAuthenticated) {
+            await loadProfile()
+        }
+    }
+
+    @ViewBuilder
+    private var profileRow: some View {
+        if isLoadingProfile {
+            LabeledContent("Профиль") {
+                ProgressView().controlSize(.small)
+            }
+        } else if let profile {
+            LabeledContent("Имя", value: profile.fullName)
+            LabeledContent("Email", value: profile.email)
+        } else {
+            LabeledContent("Статус", value: "Авторизован")
+            if let err = profileError {
+                Text(err)
+                    .font(.caption)
+                    .foregroundStyle(.orange)
+            }
+        }
+    }
+
+    private func loadProfile() async {
+        guard oauthManager.isAuthenticated else { return }
+        isLoadingProfile = true
+        defer { isLoadingProfile = false }
+        do {
+            profile = try await ZoomAPIClient.shared.getUserProfile()
+            profileError = nil
+        } catch {
+            profileError = "Не удалось загрузить профиль"
+        }
+    }
+}
+
+// MARK: - Вкладка «Параметры встречи»
+
+private struct MeetingTab: View {
     @AppStorage("meeting_topic") private var meetingTopic = "Быстрая встреча"
     @AppStorage("join_before_host") private var joinBeforeHost = true
     @AppStorage("waiting_room") private var waitingRoom = false
     @AppStorage("require_password") private var requirePassword = false
-    @AppStorage("insert_format") private var insertFormat = "{join_url}"
-    @AppStorage("zoom_client_id") private var clientID = "bqjf4_eHQbygxHABAHgwOQ"
 
     var body: some View {
-        TabView {
-            accountTab
-                .tabItem { Label("Учётная запись", systemImage: "person.circle") }
-
-            meetingTab
-                .tabItem { Label("Параметры встречи", systemImage: "video") }
-
-            formatTab
-                .tabItem { Label("Формат вставки", systemImage: "doc.text") }
-
-            aboutTab
-                .tabItem { Label("О программе", systemImage: "info.circle") }
-        }
-        .frame(width: 480, height: 320)
-    }
-
-    private var accountTab: some View {
         Form {
-            if oauthManager.isAuthenticated {
-                Section("Zoom аккаунт") {
-                    LabeledContent("Статус", value: "Авторизован")
-                    Button("Выйти", role: .destructive) {
-                        oauthManager.logout()
-                    }
-                }
-            } else {
-                Section("Zoom аккаунт") {
-                    Text("Вы не авторизованы")
-                    Button("Войти в Zoom") {
-                        Task { try? await oauthManager.startOAuthFlow() }
-                    }
-                }
-            }
-            Section("Настройки приложения") {
-                LabeledContent("Public Client ID") {
-                    TextField("Client ID", text: $clientID)
-                        .textFieldStyle(.roundedBorder)
-                        .frame(width: 240)
-                }
-            }
-        }
-        .formStyle(.grouped)
-        .padding()
-    }
-
-    private var meetingTab: some View {
-        Form {
-            Section("Встреча") {
-                LabeledContent("Название по умолчанию") {
-                    TextField("Тема", text: $meetingTopic)
-                        .textFieldStyle(.roundedBorder)
-                        .frame(width: 200)
-                }
-            }
-            Section("Настройки безопасности") {
-                Toggle("Разрешить присоединение до хоста", isOn: $joinBeforeHost)
-                Toggle("Включить зал ожидания", isOn: $waitingRoom)
-                Toggle("Требовать пароль", isOn: $requirePassword)
-            }
-        }
-        .formStyle(.grouped)
-        .padding()
-    }
-
-    private var formatTab: some View {
-        Form {
-            Section("Шаблон вставки") {
-                Text("Доступные переменные: {join_url}, {meeting_id}, {password}")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-                TextField("Шаблон", text: $insertFormat)
+            Section("Название") {
+                TextField("Тема по умолчанию", text: $meetingTopic)
                     .textFieldStyle(.roundedBorder)
             }
-            Section("Предпросмотр") {
-                Text(insertFormat
-                    .replacingOccurrences(of: "{join_url}", with: "https://zoom.us/j/123456789")
-                    .replacingOccurrences(of: "{meeting_id}", with: "123 456 789")
-                    .replacingOccurrences(of: "{password}", with: "abc123")
-                )
-                .foregroundColor(.secondary)
-                .font(.callout)
+
+            Section {
+                Toggle("Разрешить присоединение до хоста", isOn: $joinBeforeHost)
+                    .onChange(of: joinBeforeHost) { newValue in
+                        // Zoom: waiting_room и join_before_host несовместимы
+                        if newValue { waitingRoom = false }
+                    }
+                Toggle("Зал ожидания", isOn: $waitingRoom)
+                    .onChange(of: waitingRoom) { newValue in
+                        if newValue { joinBeforeHost = false }
+                    }
+                Toggle("Требовать пароль", isOn: $requirePassword)
+            } header: {
+                Text("Безопасность")
+            } footer: {
+                if joinBeforeHost && waitingRoom {
+                    Text("Зал ожидания и присоединение до хоста несовместимы в Zoom")
+                        .foregroundStyle(.red)
+                } else {
+                    Text("Зал ожидания и «присоединение до хоста» взаимоисключают друг друга")
+                        .foregroundStyle(.secondary)
+                }
             }
         }
         .formStyle(.grouped)
+    }
+}
+
+// MARK: - Вкладка «Формат вставки»
+
+private struct FormatTab: View {
+    @AppStorage("insert_format") private var insertFormat = "{join_url}"
+
+    private let exampleURL = "https://zoom.us/j/123456789?pwd=abc"
+    private let exampleID = "123 456 789"
+    private let examplePassword = "abc123"
+
+    private let presets: [(String, String)] = [
+        ("Только ссылка", "{join_url}"),
+        ("Ссылка + пароль", "Zoom: {join_url}\nПароль: {password}"),
+        ("Полный формат", "Zoom-конференция: {join_url}\nID: {meeting_id}\nПароль: {password}")
+    ]
+
+    var preview: String {
+        insertFormat
+            .replacingOccurrences(of: "{join_url}", with: exampleURL)
+            .replacingOccurrences(of: "{meeting_id}", with: exampleID)
+            .replacingOccurrences(of: "{password}", with: examplePassword)
+    }
+
+    var body: some View {
+        Form {
+            presetsSection
+            customSection
+            previewSection
+        }
+        .formStyle(.grouped)
+    }
+
+    private var presetsSection: some View {
+        Section("Готовые шаблоны") {
+            ForEach(presets, id: \.0) { name, template in
+                presetRow(name: name, template: template)
+            }
+        }
+    }
+
+    private func presetRow(name: String, template: String) -> some View {
+        HStack {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name).fontWeight(.medium)
+                Text(template)
+                    .font(.system(.caption, design: .monospaced))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+            }
+            Spacer()
+            if insertFormat == template {
+                Image(systemName: "checkmark").foregroundColor(.accentColor)
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture { insertFormat = template }
+    }
+
+    private var customSection: some View {
+        Section("Свой шаблон") {
+            TextEditor(text: $insertFormat)
+                .font(.system(.body, design: .monospaced))
+                .frame(height: 56)
+                .scrollContentBackground(.hidden)
+            Text("Переменные: {join_url} · {meeting_id} · {password}")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private var previewSection: some View {
+        Section("Предпросмотр") {
+            Text(preview)
+                .font(.system(.callout, design: .monospaced))
+                .foregroundStyle(.secondary)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+}
+
+// MARK: - Вкладка «О программе»
+
+private struct AboutTab: View {
+    var body: some View {
+        VStack(spacing: 20) {
+            Image(systemName: "video.circle.fill")
+                .font(.system(size: 56))
+                .foregroundStyle(.blue)
+
+            VStack(spacing: 4) {
+                Text("Zoom Quick Meeting")
+                    .font(.title2).bold()
+                Text("Версия \(appVersion)")
+                    .foregroundStyle(.secondary)
+            }
+
+            Divider().frame(width: 200)
+
+            HStack(spacing: 24) {
+                Link(destination: URL(string: "https://github.com/bokarev/zoom-quick-meeting")!) {
+                    Label("GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
+                }
+                Link(destination: URL(string: "https://developers.zoom.us/docs/api/")!) {
+                    Label("Zoom API", systemImage: "doc.text")
+                }
+            }
+            .buttonStyle(.borderless)
+
+            Text("Лицензия MIT · Токены хранятся только в Keychain")
+                .font(.caption)
+                .foregroundStyle(.tertiary)
+                .multilineTextAlignment(.center)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding()
     }
 
-    private var aboutTab: some View {
-        VStack(spacing: 16) {
-            Image(systemName: "video.circle.fill")
-                .font(.system(size: 48))
-                .foregroundColor(.blue)
-            Text("Zoom Quick Meeting")
-                .font(.title2).bold()
-            Text("Версия 1.0.0")
-                .foregroundColor(.secondary)
-            Link("GitHub", destination: URL(string: "https://github.com")!)
-            Text("MIT License")
-                .font(.caption)
-                .foregroundColor(.secondary)
-        }
-        .padding()
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    private var appVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
     }
 }
