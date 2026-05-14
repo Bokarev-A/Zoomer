@@ -1,27 +1,55 @@
 import SwiftUI
 
-struct SettingsView: View {
-    @ObservedObject private var oauthManager = OAuthManager.shared
+// MARK: - Навигация
 
-    var body: some View {
-        TabView {
-            AccountTab()
-                .tabItem { Label("Учётная запись", systemImage: "person.circle") }
+private enum SettingsSection: String, CaseIterable, Identifiable {
+    case account  = "Учётная запись"
+    case meeting  = "Параметры встречи"
+    case format   = "Формат вставки"
+    case about    = "О программе"
 
-            MeetingTab()
-                .tabItem { Label("Параметры встречи", systemImage: "video") }
+    var id: String { rawValue }
 
-            FormatTab()
-                .tabItem { Label("Формат вставки", systemImage: "text.alignleft") }
-
-            AboutTab()
-                .tabItem { Label("О программе", systemImage: "info.circle") }
+    var icon: String {
+        switch self {
+        case .account: return "person.circle"
+        case .meeting: return "video"
+        case .format:  return "text.alignleft"
+        case .about:   return "info.circle"
         }
-        .frame(width: 520, height: 340)
     }
 }
 
-// MARK: - Вкладка «Учётная запись»
+// MARK: - Root
+
+struct SettingsView: View {
+    @State private var selection: SettingsSection = .account
+
+    var body: some View {
+        NavigationSplitView {
+            List(SettingsSection.allCases, selection: $selection) { section in
+                Label(section.rawValue, systemImage: section.icon)
+                    .tag(section)
+            }
+            .listStyle(.sidebar)
+            .navigationSplitViewColumnWidth(min: 160, ideal: 170, max: 200)
+        } detail: {
+            Group {
+                switch selection {
+                case .account: AccountTab()
+                case .meeting: MeetingTab()
+                case .format:  FormatTab()
+                case .about:   AboutTab()
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+        .navigationSplitViewStyle(.balanced)
+        .frame(width: 560, height: 360)
+    }
+}
+
+// MARK: - Учётная запись
 
 private struct AccountTab: View {
     @ObservedObject private var oauthManager = OAuthManager.shared
@@ -38,10 +66,10 @@ private struct AccountTab: View {
                     Button("Выйти из аккаунта", role: .destructive) {
                         oauthManager.logout()
                         profile = nil
+                        profileError = nil
                     }
                 } else {
-                    Text("Вы не авторизованы")
-                        .foregroundStyle(.secondary)
+                    Text("Вы не авторизованы").foregroundStyle(.secondary)
                     Button("Войти в Zoom") {
                         Task { try? await oauthManager.startOAuthFlow() }
                     }
@@ -53,43 +81,32 @@ private struct AccountTab: View {
                 LabeledContent("Public Client ID") {
                     TextField("Client ID", text: $clientID)
                         .textFieldStyle(.roundedBorder)
-                        .frame(width: 230)
+                        .frame(width: 220)
                         .font(.system(.body, design: .monospaced))
                 }
                 Text("Создайте General App на marketplace.zoom.us и вставьте Public Client ID")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-            } header: {
-                Text("Приложение Zoom")
-            }
+                    .font(.caption).foregroundStyle(.secondary)
+            } header: { Text("Приложение Zoom") }
         }
         .formStyle(.grouped)
-        .task(id: oauthManager.isAuthenticated) {
-            await loadProfile()
-        }
+        .task(id: oauthManager.isAuthenticated) { await loadProfile() }
     }
 
     @ViewBuilder
     private var profileRow: some View {
         if isLoadingProfile {
-            LabeledContent("Профиль") {
-                ProgressView().controlSize(.small)
-            }
+            LabeledContent("Профиль") { ProgressView().controlSize(.small) }
         } else if let profile {
-            LabeledContent("Имя", value: profile.fullName)
+            LabeledContent("Имя",   value: profile.fullName)
             LabeledContent("Email", value: profile.email)
         } else {
             LabeledContent("Статус", value: "Авторизован")
             if let err = profileError {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(err)
-                        .font(.caption)
-                        .foregroundStyle(.orange)
-                    // Если ошибка scope — подсказываем что делать
-                    if err.contains("401") || err.contains("403") || err.contains("scope") {
+                    Text(err).font(.caption).foregroundStyle(.orange)
+                    if err.contains("401") || err.contains("403") {
                         Text("Добавьте scope user:read:user в Zoom App и войдите повторно")
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
+                            .font(.caption2).foregroundStyle(.secondary)
                     }
                 }
             }
@@ -104,18 +121,17 @@ private struct AccountTab: View {
             profile = try await ZoomAPIClient.shared.getUserProfile()
             profileError = nil
         } catch {
-            // Показываем реальную ошибку чтобы понять причину
             profileError = error.localizedDescription
         }
     }
 }
 
-// MARK: - Вкладка «Параметры встречи»
+// MARK: - Параметры встречи
 
 private struct MeetingTab: View {
-    @AppStorage("meeting_topic") private var meetingTopic = "Быстрая встреча"
+    @AppStorage("meeting_topic")    private var meetingTopic  = "Быстрая встреча"
     @AppStorage("join_before_host") private var joinBeforeHost = true
-    @AppStorage("waiting_room") private var waitingRoom = false
+    @AppStorage("waiting_room")     private var waitingRoom   = false
     @AppStorage("require_password") private var requirePassword = false
 
     var body: some View {
@@ -124,11 +140,9 @@ private struct MeetingTab: View {
                 TextField("Тема по умолчанию", text: $meetingTopic)
                     .textFieldStyle(.roundedBorder)
             }
-
             Section {
                 Toggle("Разрешить присоединение до хоста", isOn: $joinBeforeHost)
                     .onChange(of: joinBeforeHost) { newValue in
-                        // Zoom: waiting_room и join_before_host несовместимы
                         if newValue { waitingRoom = false }
                     }
                 Toggle("Зал ожидания", isOn: $waitingRoom)
@@ -139,26 +153,23 @@ private struct MeetingTab: View {
             } header: {
                 Text("Безопасность")
             } footer: {
-                if joinBeforeHost && waitingRoom {
-                    Text("Зал ожидания и присоединение до хоста несовместимы в Zoom")
-                        .foregroundStyle(.red)
-                } else {
-                    Text("Зал ожидания и «присоединение до хоста» взаимоисключают друг друга")
-                        .foregroundStyle(.secondary)
-                }
+                Text(joinBeforeHost && waitingRoom
+                     ? "Зал ожидания и присоединение до хоста несовместимы в Zoom"
+                     : "Зал ожидания и «присоединение до хоста» взаимоисключают друг друга")
+                .foregroundStyle(joinBeforeHost && waitingRoom ? .red : .secondary)
             }
         }
         .formStyle(.grouped)
     }
 }
 
-// MARK: - Вкладка «Формат вставки»
+// MARK: - Формат вставки
 
 private struct FormatTab: View {
     @AppStorage("insert_format") private var insertFormat = "{join_url}"
 
-    private let exampleURL = "https://zoom.us/j/123456789?pwd=abc"
-    private let exampleID = "123 456 789"
+    private let exampleURL      = "https://zoom.us/j/123456789?pwd=abc"
+    private let exampleID       = "123 456 789"
     private let examplePassword = "abc123"
 
     private var presets: [(String, String)] {
@@ -173,9 +184,9 @@ private struct FormatTab: View {
 
     var preview: String {
         insertFormat
-            .replacingOccurrences(of: "{join_url}", with: exampleURL)
+            .replacingOccurrences(of: "{join_url}",   with: exampleURL)
             .replacingOccurrences(of: "{meeting_id}", with: exampleID)
-            .replacingOccurrences(of: "{password}", with: examplePassword)
+            .replacingOccurrences(of: "{password}",   with: examplePassword)
     }
 
     var body: some View {
@@ -220,8 +231,7 @@ private struct FormatTab: View {
                 .frame(height: 56)
                 .scrollContentBackground(.hidden)
             Text("Переменные: {join_url} · {meeting_id} · {password}")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+                .font(.caption).foregroundStyle(.secondary)
         }
     }
 
@@ -236,23 +246,21 @@ private struct FormatTab: View {
     }
 }
 
-// MARK: - Вкладка «О программе»
+// MARK: - О программе
 
 private struct AboutTab: View {
     var body: some View {
         VStack(spacing: 20) {
             Image(systemName: "video.circle.fill")
-                .font(.system(size: 56))
+                .font(.system(size: 52))
                 .foregroundStyle(.blue)
 
             VStack(spacing: 4) {
-                Text("Zoom Quick Meeting")
-                    .font(.title2).bold()
-                Text("Версия \(appVersion)")
-                    .foregroundStyle(.secondary)
+                Text("Zoom Quick Meeting").font(.title2).bold()
+                Text("Версия \(appVersion)").foregroundStyle(.secondary)
             }
 
-            Divider().frame(width: 200)
+            Divider().frame(width: 180)
 
             HStack(spacing: 24) {
                 Link(destination: URL(string: "https://github.com/bokarev/zoom-quick-meeting")!) {
@@ -265,8 +273,7 @@ private struct AboutTab: View {
             .buttonStyle(.borderless)
 
             Text("Лицензия MIT · Токены хранятся только в Keychain")
-                .font(.caption)
-                .foregroundStyle(.tertiary)
+                .font(.caption).foregroundStyle(.tertiary)
                 .multilineTextAlignment(.center)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
