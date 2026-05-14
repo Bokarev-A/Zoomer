@@ -10,12 +10,18 @@ enum ZoomAPIError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .unauthorized: return "Необходима повторная авторизация"
-        case .sessionExpired: return "Сессия истекла. Требуется повторный вход."
-        case .rateLimited: return "Превышен лимит запросов Zoom API (429). Попробуйте позже."
-        case .serverError(let code): return "Ошибка сервера Zoom (\(code)). Попробуйте позже."
-        case .decodingError: return "Не удалось обработать ответ Zoom API"
-        case .networkError(let err): return "Ошибка сети: \(err.localizedDescription)"
+        case .unauthorized:
+            return NSLocalizedString("Необходима повторная авторизация", comment: "")
+        case .sessionExpired:
+            return NSLocalizedString("Сессия истекла. Требуется повторный вход.", comment: "")
+        case .rateLimited:
+            return NSLocalizedString("Превышен лимит запросов Zoom API (429). Попробуйте позже.", comment: "")
+        case .serverError(let code):
+            return String(format: NSLocalizedString("Ошибка сервера Zoom (%d). Попробуйте позже.", comment: ""), code)
+        case .decodingError:
+            return NSLocalizedString("Не удалось обработать ответ Zoom API", comment: "")
+        case .networkError(let err):
+            return String(format: NSLocalizedString("Ошибка сети: %@", comment: ""), err.localizedDescription)
         }
     }
 }

@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		06D0ADEC6BD9709E9F739397 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA61A14BAA17C51DD46FF1C /* AppDelegate.swift */; };
 		0922FC990C0344B5A12C1EA7 /* KeychainManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D78FCB023293EAC3F8D3C67 /* KeychainManagerTests.swift */; };
+		115693D397FFADF12B468D04 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = 2FC82D1EED35E9D14A35B2A9 /* Localizable.strings */; };
+		216D394016956273F09918FA /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9098A6B66884269567CA4090 /* InfoPlist.strings */; };
 		28A61FFCE249362255D9E119 /* ZoomMeeting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40CBF2179F770F324452ADB6 /* ZoomMeeting.swift */; };
 		5A584B32702FA0825098361F /* MockURLProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E3C4CC3975AEF408D6274B5 /* MockURLProtocol.swift */; };
 		82E4F8698CE584246937CD9E /* KeychainManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 187BA34394067485942FD42B /* KeychainManager.swift */; };
@@ -19,6 +21,7 @@
 		A3A530C82B6102C899E5B186 /* ZoomAPIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D83E66AA57B33AA686DE4F4 /* ZoomAPIClientTests.swift */; };
 		A3F70FD03B156D62255DDABC /* TextInsertionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC43DD4965A5D19654FE3F87 /* TextInsertionService.swift */; };
 		A5155AF91B6831536A1F8E43 /* ZoomUserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06EE2803FD092CE182AAA88A /* ZoomUserProfile.swift */; };
+		A5E49D486E9B3D39E8775797 /* ErrorHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5C14908CE7534310882A1B4 /* ErrorHandler.swift */; };
 		BB953EF0CB9E9450EE55197E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65626DFBF45A2DED3BF9F520 /* SettingsView.swift */; };
 		BCD8B7A226E05AAF96994ED2 /* LocalCallbackServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A479FB5A889BCCC36A693A6 /* LocalCallbackServer.swift */; };
 		E1E1806C09475C443E13DAAE /* ZoomQuickMeetingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A1DAD2A8D3ABB3770DDCBCA /* ZoomQuickMeetingApp.swift */; };
@@ -43,6 +46,7 @@
 		1A479FB5A889BCCC36A693A6 /* LocalCallbackServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalCallbackServer.swift; sourceTree = "<group>"; };
 		1DA8408FD4BA1B8A900B0426 /* ZoomQuickMeeting.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ZoomQuickMeeting.entitlements; sourceTree = "<group>"; };
 		2E1E542CBD38122B2909CAC9 /* OAuthToken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthToken.swift; sourceTree = "<group>"; };
+		32DCDD7843A8CE674833FB61 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		3A1DAD2A8D3ABB3770DDCBCA /* ZoomQuickMeetingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomQuickMeetingApp.swift; sourceTree = "<group>"; };
 		40CBF2179F770F324452ADB6 /* ZoomMeeting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomMeeting.swift; sourceTree = "<group>"; };
 		4D83E66AA57B33AA686DE4F4 /* ZoomAPIClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomAPIClientTests.swift; sourceTree = "<group>"; };
@@ -50,12 +54,16 @@
 		65626DFBF45A2DED3BF9F520 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		6BB90B8581FA34CB1ADF9B41 /* ZoomAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomAPIClient.swift; sourceTree = "<group>"; };
 		6D78FCB023293EAC3F8D3C67 /* KeychainManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainManagerTests.swift; sourceTree = "<group>"; };
+		87C14D228CE54BF3AAE9B354 /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		8AA61A14BAA17C51DD46FF1C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		8E3C4CC3975AEF408D6274B5 /* MockURLProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockURLProtocol.swift; sourceTree = "<group>"; };
 		913390E4F7ECA4F1DC246808 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		93CEC062984EF3FCF9576968 /* OAuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthManager.swift; sourceTree = "<group>"; };
+		A1C21AAC6E193CCD10B9355F /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AC43DD4965A5D19654FE3F87 /* TextInsertionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInsertionService.swift; sourceTree = "<group>"; };
 		B2CC7C81283AB3FEA8001B39 /* CryptoKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = CryptoKit.framework; sourceTree = "<group>"; };
+		B653816F98F04E968C65A30D /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D5C14908CE7534310882A1B4 /* ErrorHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorHandler.swift; sourceTree = "<group>"; };
 		EBE0436CB056415C4D740957 /* OAuthManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthManagerTests.swift; sourceTree = "<group>"; };
 		F863CA32B399D92C29153846 /* ZoomQuickMeetingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZoomQuickMeetingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -77,6 +85,8 @@
 			children = (
 				913390E4F7ECA4F1DC246808 /* Info.plist */,
 				1DA8408FD4BA1B8A900B0426 /* ZoomQuickMeeting.entitlements */,
+				9098A6B66884269567CA4090 /* InfoPlist.strings */,
+				2FC82D1EED35E9D14A35B2A9 /* Localizable.strings */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -134,6 +144,7 @@
 		64C20E4319E86DD1E752AE7A /* Services */ = {
 			isa = PBXGroup;
 			children = (
+				D5C14908CE7534310882A1B4 /* ErrorHandler.swift */,
 				187BA34394067485942FD42B /* KeychainManager.swift */,
 				1A479FB5A889BCCC36A693A6 /* LocalCallbackServer.swift */,
 				93CEC062984EF3FCF9576968 /* OAuthManager.swift */,
@@ -197,6 +208,7 @@
 			buildConfigurationList = 34F23A5A1D2A999D346234FD /* Build configuration list for PBXNativeTarget "ZoomQuickMeeting" */;
 			buildPhases = (
 				0253453CD0FC2279C8D22948 /* Sources */,
+				4BC683BD44EBF9949AEBDC6E /* Resources */,
 				3A3CD7C8C6B02CC3A7AC9B65 /* Frameworks */,
 			);
 			buildRules = (
@@ -228,11 +240,12 @@
 				};
 			};
 			buildConfigurationList = B474FCC34AE9983020AB1674 /* Build configuration list for PBXProject "ZoomQuickMeeting" */;
-			developmentRegion = en;
+			developmentRegion = ru;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
 				en,
+				ru,
 			);
 			mainGroup = 423D67F4B2313D7285AB9CED;
 			minimizedProjectReferenceProxies = 1;
@@ -247,12 +260,25 @@
 		};
 /* End PBXProject section */
 
+/* Begin PBXResourcesBuildPhase section */
+		4BC683BD44EBF9949AEBDC6E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				216D394016956273F09918FA /* InfoPlist.strings in Resources */,
+				115693D397FFADF12B468D04 /* Localizable.strings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		0253453CD0FC2279C8D22948 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				06D0ADEC6BD9709E9F739397 /* AppDelegate.swift in Sources */,
+				A5E49D486E9B3D39E8775797 /* ErrorHandler.swift in Sources */,
 				82E4F8698CE584246937CD9E /* KeychainManager.swift in Sources */,
 				BCD8B7A226E05AAF96994ED2 /* LocalCallbackServer.swift in Sources */,
 				FC7E4EED8C283CF6634B23D0 /* OAuthManager.swift in Sources */,
@@ -287,6 +313,27 @@
 			targetProxy = E63AF7D137F58426675630EF /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		2FC82D1EED35E9D14A35B2A9 /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				32DCDD7843A8CE674833FB61 /* en */,
+				87C14D228CE54BF3AAE9B354 /* ru */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+		9098A6B66884269567CA4090 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A1C21AAC6E193CCD10B9355F /* en */,
+				B653816F98F04E968C65A30D /* ru */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
 		1638B56A55C268515037975E /* Debug */ = {
@@ -361,6 +408,7 @@
 				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 5.9;
 			};
 			name = Release;
@@ -428,6 +476,7 @@
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
 				SWIFT_VERSION = 5.9;
 			};
 			name = Debug;
@@ -449,7 +498,6 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.zoomquickmeeting.app;
 				SDKROOT = macosx;
-				SWIFT_STRICT_CONCURRENCY = complete;
 			};
 			name = Debug;
 		};
@@ -470,7 +518,6 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.zoomquickmeeting.app;
 				SDKROOT = macosx;
-				SWIFT_STRICT_CONCURRENCY = complete;
 			};
 			name = Release;
 		};

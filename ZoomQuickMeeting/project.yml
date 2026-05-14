@@ -6,6 +6,7 @@ options:
   xcodeVersion: "15"
   generateEmptyDirectories: true
   bundleIdPrefix: com.zoomquickmeeting
+  developmentLanguage: ru
 
 settings:
   SWIFT_VERSION: "5.9"
@@ -14,6 +15,7 @@ settings:
   MACOSX_DEPLOYMENT_TARGET: "13.0"
   CODE_SIGN_STYLE: Automatic
   ENABLE_HARDENED_RUNTIME: YES
+  SWIFT_STRICT_CONCURRENCY: complete
 
 targets:
   ZoomQuickMeeting:
@@ -25,7 +27,6 @@ targets:
       PRODUCT_BUNDLE_IDENTIFIER: com.zoomquickmeeting.app
       INFOPLIST_FILE: ZoomQuickMeeting/Resources/Info.plist
       CODE_SIGN_ENTITLEMENTS: ZoomQuickMeeting/Resources/ZoomQuickMeeting.entitlements
-      SWIFT_STRICT_CONCURRENCY: complete
     dependencies:
       - framework: CryptoKit.framework
         embed: false

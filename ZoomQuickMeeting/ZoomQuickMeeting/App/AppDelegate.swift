@@ -25,7 +25,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     // MARK: - NSService handler
     //
     // macOS вызывает метод СИНХРОННО и читает pboard сразу после возврата.
-    // RunLoop.run() обрабатывает продолжения async Task пока ждём результата.
+    // RunLoop.run() позволяет обрабатывать продолжения async Task без deadlock.
 
     @objc func createZoomMeeting(
         _ pboard: NSPasteboard,
@@ -33,12 +33,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         error: AutoreleasingUnsafeMutablePointer<NSString?>
     ) {
         guard OAuthManager.shared.isAuthenticated else {
-            error.pointee = "Zoom Quick Meeting: требуется авторизация" as NSString
+            error.pointee = L("Zoom Quick Meeting: требуется авторизация") as NSString
             openSettings()
             return
         }
 
-        let topic = UserDefaults.standard.string(forKey: "meeting_topic") ?? "Быстрая встреча"
+        let topic = UserDefaults.standard.string(forKey: "meeting_topic") ?? L("Быстрая встреча")
         let joinBeforeHost = UserDefaults.standard.bool(forKey: "join_before_host")
         let waitingRoom = UserDefaults.standard.bool(forKey: "waiting_room")
         let insertFormat = UserDefaults.standard.string(forKey: "insert_format") ?? "{join_url}"
@@ -73,12 +73,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             pboard.setString(text, forType: .string)
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(text, forType: .string)
-            showNotification(title: "Zoom-встреча создана", body: text)
+            notify(title: L("Zoom-встреча создана"), body: text)
         } else if let err = serviceError {
             error.pointee = err.localizedDescription as NSString
-            handleError(err)
+            ErrorHandler.shared.handle(err, openSettingsIfNeeded: openSettings)
         } else {
-            error.pointee = "Превышено время ожидания ответа от Zoom" as NSString
+            error.pointee = L("Превышено время ожидания ответа от Zoom") as NSString
+            notify(title: "Zoom Quick Meeting", body: L("Превышено время ожидания ответа от Zoom"))
         }
     }
 
@@ -102,18 +103,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
 
         let createItem = NSMenuItem(
-            title: "Создать встречу",
+            title: L("Создать встречу"),
             action: #selector(quickCreateMeeting),
             keyEquivalent: ""
         )
         createItem.target = self
-        createItem.isEnabled = OAuthManager.shared.isAuthenticated
+        createItem.isEnabled = OAuthManager.shared.isAuthenticated && !isCreatingMeeting
         menu.addItem(createItem)
 
         menu.addItem(.separator())
 
         let settingsItem = NSMenuItem(
-            title: "Настройки…",
+            title: L("Настройки…"),
             action: #selector(openSettings),
             keyEquivalent: ","
         )
@@ -125,13 +126,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let authItem: NSMenuItem
         if OAuthManager.shared.isAuthenticated {
             authItem = NSMenuItem(
-                title: "Выйти из Zoom",
+                title: L("Выйти из Zoom"),
                 action: #selector(logoutAction),
                 keyEquivalent: ""
             )
         } else {
             authItem = NSMenuItem(
-                title: "Войти в Zoom…",
+                title: L("Войти в Zoom…"),
                 action: #selector(openSettings),
                 keyEquivalent: ""
             )
@@ -142,7 +143,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
 
         let quitItem = NSMenuItem(
-            title: "Выйти из приложения",
+            title: L("Выйти из приложения"),
             action: #selector(NSApplication.terminate(_:)),
             keyEquivalent: "q"
         )
@@ -155,7 +156,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func quickCreateMeeting() {
         guard !isCreatingMeeting else { return }
 
-        let topic = UserDefaults.standard.string(forKey: "meeting_topic") ?? "Быстрая встреча"
+        let topic = UserDefaults.standard.string(forKey: "meeting_topic") ?? L("Быстрая встреча")
         let joinBeforeHost = UserDefaults.standard.bool(forKey: "join_before_host")
         let waitingRoom = UserDefaults.standard.bool(forKey: "waiting_room")
         let insertFormat = UserDefaults.standard.string(forKey: "insert_format") ?? "{join_url}"
@@ -171,9 +172,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 )
                 let text = applyFormat(insertFormat, meeting: meeting)
                 TextInsertionService.shared.insert(text)
-                showNotification(title: "Zoom-встреча создана", body: meeting.joinURL)
+                notify(title: L("Zoom-встреча создана"), body: meeting.joinURL)
             } catch {
-                handleError(error)
+                ErrorHandler.shared.handle(error, openSettingsIfNeeded: openSettings)
             }
         }
     }
@@ -208,7 +209,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NSApp.activate(ignoringOtherApps: true)
         settingsWindow = window
 
-        // Обновляем меню после того как пользователь закрывает окно (мог войти/выйти)
         NotificationCenter.default.addObserver(
             forName: NSWindow.willCloseNotification,
             object: window,
@@ -227,37 +227,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             .replacingOccurrences(of: "{password}", with: meeting.password ?? "")
     }
 
-    private func handleError(_ err: Error) {
-        switch err {
-        case OAuthError.noTokenStored, OAuthError.sessionExpired, KeychainError.itemNotFound:
-            openSettings()
-        default:
-            showAlert(title: "Zoom Quick Meeting", message: err.localizedDescription)
-        }
-    }
-
     private func requestNotificationPermission() {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
     }
 
-    private func showNotification(title: String, body: String) {
+    private func notify(title: String, body: String) {
         let content = UNMutableNotificationContent()
         content.title = title
         content.body = body
         content.sound = .default
-        let request = UNNotificationRequest(
-            identifier: UUID().uuidString,
-            content: content,
-            trigger: nil
+        UNUserNotificationCenter.current().add(
+            UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
         )
-        UNUserNotificationCenter.current().add(request)
     }
 
-    private func showAlert(title: String, message: String) {
-        let alert = NSAlert()
-        alert.messageText = title
-        alert.informativeText = message
-        alert.alertStyle = .warning
-        alert.runModal()
+    private func L(_ key: String) -> String {
+        NSLocalizedString(key, comment: "")
     }
 }

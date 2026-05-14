@@ -1,0 +1,103 @@
+/* App general */
+"Zoom Quick Meeting" = "Zoom Quick Meeting";
+"Zoom-встреча создана" = "Zoom meeting created";
+"Zoom Quick Meeting: требуется авторизация" = "Zoom Quick Meeting: Authorization required";
+"Превышено время ожидания ответа от Zoom" = "Zoom API request timed out";
+
+/* Menu bar */
+"Создать встречу" = "Create Meeting";
+"Настройки…" = "Settings…";
+"Выйти из Zoom" = "Sign Out from Zoom";
+"Войти в Zoom…" = "Sign In to Zoom…";
+"Выйти из приложения" = "Quit";
+
+/* Onboarding */
+"Создавайте Zoom-встречи одним кликом прямо из любого текстового поля" = "Create Zoom meetings with one click from any text field";
+"Войдите в аккаунт Zoom" = "Sign in to your Zoom account";
+"Включите Службу в Настройках → Клавиатура" = "Enable the Service in Settings → Keyboard";
+"Правый клик в текстовом поле → Создать Zoom-встречу" = "Right-click in a text field → Create Zoom Meeting";
+"Ошибка авторизации" = "Authorization Error";
+"Авторизация…" = "Signing in…";
+"Войти в Zoom" = "Sign In to Zoom";
+"Авторизация успешна!" = "Authorization Successful!";
+"Активируйте Службу в macOS:" = "Activate the Service in macOS:";
+"Откройте настройки Служб" = "Open Services Settings";
+"Системные настройки → Клавиатура → Сочетания клавиш → Службы" = "System Settings → Keyboard → Keyboard Shortcuts → Services";
+"Включите «Создать Zoom-встречу»" = "Enable "Create Zoom Meeting"";
+"Раздел «Текст» → переключите тоггл" = "In the "Text" section → toggle the switch";
+"Опционально: задайте горячую клавишу" = "Optional: Set a keyboard shortcut";
+"Например ⌘⇧Z для быстрого вызова" = "e.g., ⌘⇧Z for quick access";
+"Попробуйте!" = "Try it!";
+"Правый клик в TextEdit, Mail, Notes → Создать Zoom-встречу" = "Right-click in TextEdit, Mail, Notes → Create Zoom Meeting";
+"Открыть настройки Служб" = "Open Services Settings";
+"Готово" = "Done";
+
+/* Settings — Account */
+"Учётная запись" = "Account";
+"Zoom аккаунт" = "Zoom Account";
+"Профиль" = "Profile";
+"Имя" = "Name";
+"Статус" = "Status";
+"Авторизован" = "Authorized";
+"Вы не авторизованы" = "Not signed in";
+"Выйти из аккаунта" = "Sign Out";
+"Приложение Zoom" = "Zoom Application";
+"Создайте General App на marketplace.zoom.us и вставьте Public Client ID" = "Create a General App at marketplace.zoom.us and enter your Public Client ID";
+"Не удалось загрузить профиль" = "Failed to load profile";
+
+/* Settings — Meeting */
+"Параметры встречи" = "Meeting Settings";
+"Название" = "Topic";
+"Тема по умолчанию" = "Default Topic";
+"Безопасность" = "Security";
+"Разрешить присоединение до хоста" = "Join Before Host";
+"Зал ожидания" = "Waiting Room";
+"Требовать пароль" = "Require Password";
+"Зал ожидания и присоединение до хоста несовместимы в Zoom" = "Waiting Room and Join Before Host are incompatible in Zoom";
+"Зал ожидания и «присоединение до хоста» взаимоисключают друг друга" = "Waiting Room and Join Before Host are mutually exclusive";
+
+/* Settings — Format */
+"Формат вставки" = "Insert Format";
+"Готовые шаблоны" = "Templates";
+"Только ссылка" = "Link Only";
+"Ссылка + пароль" = "Link + Password";
+"Полный формат" = "Full Format";
+"Свой шаблон" = "Custom Template";
+"Переменные: {join_url} · {meeting_id} · {password}" = "Variables: {join_url} · {meeting_id} · {password}";
+"Предпросмотр" = "Preview";
+
+/* Settings — About */
+"О программе" = "About";
+"Лицензия MIT · Токены хранятся только в Keychain" = "MIT License · Tokens stored only in Keychain";
+
+/* Errors — OAuth */
+"Public Client ID не настроен. Введите его в Настройках." = "Public Client ID is not configured. Enter it in Settings.";
+"Сессия истекла. Требуется повторная авторизация." = "Session expired. Please sign in again.";
+"Токен не найден. Выполните вход." = "Token not found. Please sign in.";
+
+/* Format presets — localizable templates */
+"Быстрая встреча" = "Quick Meeting";
+"Zoom: {join_url}\nПароль: {password}" = "Zoom: {join_url}\nPassword: {password}";
+"Zoom-конференция: {join_url}\nID: {meeting_id}\nПароль: {password}" = "Zoom meeting: {join_url}\nID: {meeting_id}\nPassword: {password}";
+
+/* Errors — OAuthError format strings */
+"Ошибка авторизации: %@" = "Authorization error: %@";
+"Ошибка получения токена: %@" = "Token exchange error: %@";
+"Ошибка обновления токена: %@" = "Token refresh error: %@";
+
+/* Errors — Zoom API */
+"Необходима повторная авторизация" = "Re-authorization required";
+"Сессия истекла. Требуется повторный вход." = "Session expired. Please sign in again.";
+"Превышен лимит запросов Zoom API (429). Попробуйте позже." = "Zoom API rate limit exceeded (429). Please try again later.";
+"Не удалось обработать ответ Zoom API" = "Failed to parse Zoom API response";
+
+/* Errors — notifications */
+"Нет подключения к интернету" = "No Internet Connection";
+"Не удалось создать встречу — нет сети. Проверьте подключение и попробуйте снова." = "Could not create meeting — no network. Check your connection and try again.";
+"Превышен лимит запросов" = "Rate Limit Exceeded";
+"Zoom API временно недоступен. Попробуйте через несколько секунд." = "Zoom API is temporarily unavailable. Try again in a few seconds.";
+"Ошибка сервера Zoom" = "Zoom Server Error";
+"Сервер Zoom вернул ошибку. Попробуйте позже." = "Zoom server returned an error. Please try again later.";
+"Требуется вход" = "Sign In Required";
+"Сессия истекла. Откройте Zoom Quick Meeting для повторного входа." = "Session expired. Open Zoom Quick Meeting to sign in again.";
+"⚠️ Не удалось создать Zoom-встречу" = "⚠️ Failed to create Zoom meeting";

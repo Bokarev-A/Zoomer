@@ -152,11 +152,15 @@ private struct FormatTab: View {
     private let exampleID = "123 456 789"
     private let examplePassword = "abc123"
 
-    private let presets: [(String, String)] = [
-        ("Только ссылка", "{join_url}"),
-        ("Ссылка + пароль", "Zoom: {join_url}\nПароль: {password}"),
-        ("Полный формат", "Zoom-конференция: {join_url}\nID: {meeting_id}\nПароль: {password}")
-    ]
+    private var presets: [(String, String)] {
+        [
+            (String(localized: "Только ссылка"), "{join_url}"),
+            (String(localized: "Ссылка + пароль"),
+             String(localized: "Zoom: {join_url}\nПароль: {password}")),
+            (String(localized: "Полный формат"),
+             String(localized: "Zoom-конференция: {join_url}\nID: {meeting_id}\nПароль: {password}"))
+        ]
+    }
 
     var preview: String {
         insertFormat

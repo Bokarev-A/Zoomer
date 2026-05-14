@@ -12,12 +12,18 @@ enum OAuthError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .missingClientID: return "Public Client ID не настроен. Введите его в Настройках."
-        case .authorizationFailed(let msg): return "Ошибка авторизации: \(msg)"
-        case .tokenExchangeFailed(let msg): return "Ошибка получения токена: \(msg)"
-        case .refreshFailed(let msg): return "Ошибка обновления токена: \(msg)"
-        case .sessionExpired: return "Сессия истекла. Требуется повторная авторизация."
-        case .noTokenStored: return "Токен не найден. Выполните вход."
+        case .missingClientID:
+            return NSLocalizedString("Public Client ID не настроен. Введите его в Настройках.", comment: "")
+        case .authorizationFailed(let msg):
+            return String(format: NSLocalizedString("Ошибка авторизации: %@", comment: ""), msg)
+        case .tokenExchangeFailed(let msg):
+            return String(format: NSLocalizedString("Ошибка получения токена: %@", comment: ""), msg)
+        case .refreshFailed(let msg):
+            return String(format: NSLocalizedString("Ошибка обновления токена: %@", comment: ""), msg)
+        case .sessionExpired:
+            return NSLocalizedString("Сессия истекла. Требуется повторная авторизация.", comment: "")
+        case .noTokenStored:
+            return NSLocalizedString("Токен не найден. Выполните вход.", comment: "")
         }
     }
 }
