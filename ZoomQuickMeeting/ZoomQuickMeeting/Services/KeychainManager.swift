@@ -17,13 +17,18 @@ enum KeychainError: LocalizedError {
     }
 }
 
+// @unchecked Sendable: Keychain API потокобезопасен на уровне ОС;
+// cachedToken защищён NSLock.
 final class KeychainManager: @unchecked Sendable {
     static let shared = KeychainManager()
 
     private let service = "com.zoomquickmeeting.app"
-    private let accessTokenKey = "zoom_access_token"
-    private let refreshTokenKey = "zoom_refresh_token"
     private let tokenDataKey = "zoom_token_data"
+
+    // In-memory кэш: Keychain читается только один раз за сессию.
+    // Устраняет повторные системные диалоги «разрешить доступ к Keychain».
+    private let lock = NSLock()
+    private var cachedToken: OAuthToken?
 
     private init() {}
 
@@ -32,22 +37,32 @@ final class KeychainManager: @unchecked Sendable {
         encoder.dateEncodingStrategy = .iso8601
         let data = try encoder.encode(token)
         try save(data: data, forKey: tokenDataKey)
+        lock.withLock { cachedToken = token }
     }
 
     func loadToken() throws -> OAuthToken {
+        // Возвращаем кэш без обращения к Keychain
+        if let cached = lock.withLock({ cachedToken }) {
+            return cached
+        }
         let data = try load(forKey: tokenDataKey)
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        return try decoder.decode(OAuthToken.self, from: data)
+        let token = try decoder.decode(OAuthToken.self, from: data)
+        lock.withLock { cachedToken = token }
+        return token
     }
 
     func deleteToken() throws {
+        lock.withLock { cachedToken = nil }
         try delete(forKey: tokenDataKey)
     }
 
     func hasToken() -> Bool {
         (try? loadToken()) != nil
     }
+
+    // MARK: - Private Keychain operations
 
     private func save(data: Data, forKey key: String) throws {
         let query: [CFString: Any] = [
@@ -57,11 +72,7 @@ final class KeychainManager: @unchecked Sendable {
             kSecAttrAccessible: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
         ]
 
-        let updateAttributes: [CFString: Any] = [
-            kSecValueData: data
-        ]
-
-        var status = SecItemUpdate(query as CFDictionary, updateAttributes as CFDictionary)
+        var status = SecItemUpdate(query as CFDictionary, [kSecValueData: data] as CFDictionary)
 
         if status == errSecItemNotFound {
             var addQuery = query
@@ -87,16 +98,14 @@ final class KeychainManager: @unchecked Sendable {
         let status = SecItemCopyMatching(query as CFDictionary, &result)
 
         guard status == errSecSuccess else {
-            if status == errSecItemNotFound {
-                throw KeychainError.itemNotFound
-            }
-            throw KeychainError.unhandledError(status)
+            throw status == errSecItemNotFound
+                ? KeychainError.itemNotFound
+                : KeychainError.unhandledError(status)
         }
 
         guard let data = result as? Data else {
             throw KeychainError.unexpectedData
         }
-
         return data
     }
 
