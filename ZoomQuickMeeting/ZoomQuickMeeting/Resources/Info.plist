@@ -29,19 +29,21 @@
     <key>NSServices</key>
     <array>
         <dict>
+            <!--
+                NSMessage = только первая часть ObjC-селектора (без параметров).
+                Полный селектор: createZoomMeeting:userData:error:
+                Убрали NSSendTypes — сервис появляется даже без выделенного текста,
+                достаточно курсора в editable-поле.
+            -->
             <key>NSMenuItem</key>
             <dict>
                 <key>default</key>
                 <string>Создать Zoom-встречу</string>
             </dict>
             <key>NSMessage</key>
-            <string>createZoomMeeting:userData:error:</string>
+            <string>createZoomMeeting</string>
             <key>NSPortName</key>
             <string>ZoomQuickMeeting</string>
-            <key>NSSendTypes</key>
-            <array>
-                <string>NSStringPboardType</string>
-            </array>
             <key>NSReturnTypes</key>
             <array>
                 <string>NSStringPboardType</string>
@@ -51,6 +53,8 @@
                 <key>NSTextContent</key>
                 <string>Editable</string>
             </dict>
+            <key>NSKeyEquivalent</key>
+            <dict/>
         </dict>
     </array>
 </dict>
