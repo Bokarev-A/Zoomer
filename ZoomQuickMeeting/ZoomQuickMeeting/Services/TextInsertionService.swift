@@ -1,7 +1,6 @@
 import AppKit
-import Carbon
 
-final class TextInsertionService {
+final class TextInsertionService: @unchecked Sendable {
     static let shared = TextInsertionService()
     private init() {}
 
@@ -13,15 +12,16 @@ final class TextInsertionService {
 
         let source = CGEventSource(stateID: .hidSystemState)
         let keyDown = CGEvent(keyboardEventSource: source, virtualKey: 0x09, keyDown: true)
-        let keyUp = CGEvent(keyboardEventSource: source, virtualKey: 0x09, keyDown: false)
+        let keyUp   = CGEvent(keyboardEventSource: source, virtualKey: 0x09, keyDown: false)
         keyDown?.flags = .maskCommand
-        keyUp?.flags = .maskCommand
+        keyUp?.flags   = .maskCommand
         keyDown?.post(tap: .cghidEventTap)
         keyUp?.post(tap: .cghidEventTap)
     }
 
     func requestAccessibilityPermission() {
-        let options = [kAXTrustedCheckOptionPrompt.takeRetainedValue() as String: true]
-        AXIsProcessTrustedWithOptions(options as CFDictionary)
+        // Используем строковый ключ напрямую — избегаем Carbon global var (не Sendable)
+        let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
+        AXIsProcessTrustedWithOptions(options)
     }
 }

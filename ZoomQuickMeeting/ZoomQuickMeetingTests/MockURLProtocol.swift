@@ -1,8 +1,8 @@
 import Foundation
 
 final class MockURLProtocol: URLProtocol {
-    // Замыкание, которое тест задаёт перед каждым запросом
-    static var requestHandler: ((URLRequest) throws -> (HTTPURLResponse, Data))?
+    // nonisolated(unsafe): тесты выполняются последовательно, гонок нет
+    nonisolated(unsafe) static var requestHandler: ((URLRequest) throws -> (HTTPURLResponse, Data))?
 
     override class func canInit(with request: URLRequest) -> Bool { true }
     override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }

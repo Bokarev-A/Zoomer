@@ -15,9 +15,12 @@ enum LocalCallbackServerError: LocalizedError {
     }
 }
 
-final class LocalCallbackServer {
+final class LocalCallbackServer: @unchecked Sendable {
     private let port: UInt16 = 3000
     private var listener: NWListener?
+    // Защита от гонок: continuation устанавливается до приёма соединений,
+    // но resume может прийти с очереди NWListener
+    private let lock = NSLock()
     private var codeContinuation: CheckedContinuation<String, Error>?
 
     /// Стартует сервер и ждёт пока порт реально занят (состояние .ready).
@@ -61,7 +64,7 @@ final class LocalCallbackServer {
     /// Вызывать ПОСЛЕ start() и ПОСЛЕ открытия браузера.
     func waitForAuthorizationCode() async throws -> String {
         try await withCheckedThrowingContinuation { continuation in
-            self.codeContinuation = continuation
+            lock.withLock { self.codeContinuation = continuation }
         }
     }
 
@@ -82,19 +85,27 @@ final class LocalCallbackServer {
                     self.sendSuccessResponse(to: connection)
                     connection.cancel()
                     self.stopServer()
-                    self.codeContinuation?.resume(returning: code)
-                    self.codeContinuation = nil
+                    self.resumeContinuation(with: .success(code))
                 } else {
                     connection.cancel()
                     self.stopServer()
-                    self.codeContinuation?.resume(throwing: LocalCallbackServerError.invalidCallback)
-                    self.codeContinuation = nil
+                    self.resumeContinuation(with: .failure(LocalCallbackServerError.invalidCallback))
                 }
             } else if let error {
                 connection.cancel()
                 self.stopServer()
-                self.codeContinuation?.resume(throwing: error)
-                self.codeContinuation = nil
+                self.resumeContinuation(with: .failure(error))
+            }
+        }
+    }
+
+    private func resumeContinuation(with result: Result<String, Error>) {
+        lock.withLock {
+            guard let cont = codeContinuation else { return }
+            codeContinuation = nil
+            switch result {
+            case .success(let code): cont.resume(returning: code)
+            case .failure(let error): cont.resume(throwing: error)
             }
         }
     }
