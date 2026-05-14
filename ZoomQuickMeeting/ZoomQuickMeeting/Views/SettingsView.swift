@@ -81,9 +81,17 @@ private struct AccountTab: View {
         } else {
             LabeledContent("Статус", value: "Авторизован")
             if let err = profileError {
-                Text(err)
-                    .font(.caption)
-                    .foregroundStyle(.orange)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(err)
+                        .font(.caption)
+                        .foregroundStyle(.orange)
+                    // Если ошибка scope — подсказываем что делать
+                    if err.contains("401") || err.contains("403") || err.contains("scope") {
+                        Text("Добавьте scope user:read:user в Zoom App и войдите повторно")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                    }
+                }
             }
         }
     }
@@ -96,7 +104,8 @@ private struct AccountTab: View {
             profile = try await ZoomAPIClient.shared.getUserProfile()
             profileError = nil
         } catch {
-            profileError = "Не удалось загрузить профиль"
+            // Показываем реальную ошибку чтобы понять причину
+            profileError = error.localizedDescription
         }
     }
 }

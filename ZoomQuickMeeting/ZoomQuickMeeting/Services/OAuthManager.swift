@@ -67,7 +67,9 @@ final class OAuthManager: ObservableObject {
             URLQueryItem(name: "client_id", value: clientID),
             URLQueryItem(name: "redirect_uri", value: redirectURI),
             URLQueryItem(name: "code_challenge", value: codeChallenge),
-            URLQueryItem(name: "code_challenge_method", value: "S256")
+            URLQueryItem(name: "code_challenge_method", value: "S256"),
+            // user:read:user нужен для GET /users/me (отображение email в настройках)
+            URLQueryItem(name: "scope", value: "meeting:write:meeting user:read:user")
         ]
 
         guard let authURL = components.url else {
