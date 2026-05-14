@@ -23,8 +23,8 @@
 "Активируйте Службу в macOS:" = "Activate the Service in macOS:";
 "Откройте настройки Служб" = "Open Services Settings";
 "Системные настройки → Клавиатура → Сочетания клавиш → Службы" = "System Settings → Keyboard → Keyboard Shortcuts → Services";
-"Включите «Создать Zoom-встречу»" = "Enable "Create Zoom Meeting"";
-"Раздел «Текст» → переключите тоггл" = "In the "Text" section → toggle the switch";
+"Включите «Создать Zoom-встречу»" = "Enable \"Create Zoom Meeting\"";
+"Раздел «Текст» → переключите тоггл" = "In the \"Text\" section → toggle the switch";
 "Опционально: задайте горячую клавишу" = "Optional: Set a keyboard shortcut";
 "Например ⌘⇧Z для быстрого вызова" = "e.g., ⌘⇧Z for quick access";
 "Попробуйте!" = "Try it!";
