@@ -39,14 +39,20 @@ final class LocalCallbackServer: @unchecked Sendable {
                     self?.handleConnection(connection)
                 }
 
-                // Ждём .ready — только после этого порт реально принимает соединения
-                listener?.stateUpdateHandler = { state in
+                // Ждём .ready — только после этого порт реально принимает соединения.
+                // ВАЖНО: обнуляем handler сразу после первого resume, иначе
+                // последующий .cancelled (при stopServer) вызовет двойной resume → краш.
+                listener?.stateUpdateHandler = { [weak self] state in
                     switch state {
                     case .ready:
+                        self?.listener?.stateUpdateHandler = nil
                         cont.resume()
                     case .failed(let error):
+                        self?.listener?.stateUpdateHandler = nil
                         cont.resume(throwing: error)
                     case .cancelled:
+                        // Достигается только если cancelled до .ready
+                        self?.listener?.stateUpdateHandler = nil
                         cont.resume(throwing: LocalCallbackServerError.serverStartFailed)
                     default:
                         break
