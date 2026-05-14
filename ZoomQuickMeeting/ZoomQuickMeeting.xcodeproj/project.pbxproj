@@ -1,0 +1,510 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		06D0ADEC6BD9709E9F739397 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA61A14BAA17C51DD46FF1C /* AppDelegate.swift */; };
+		0922FC990C0344B5A12C1EA7 /* KeychainManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D78FCB023293EAC3F8D3C67 /* KeychainManagerTests.swift */; };
+		28A61FFCE249362255D9E119 /* ZoomMeeting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40CBF2179F770F324452ADB6 /* ZoomMeeting.swift */; };
+		82E4F8698CE584246937CD9E /* KeychainManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 187BA34394067485942FD42B /* KeychainManager.swift */; };
+		8DFD2EB718474BF8489C0AC4 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F52203CB33D278D31724BFF /* OnboardingView.swift */; };
+		95FF1488AEAB888CD4284BF5 /* ZoomAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB90B8581FA34CB1ADF9B41 /* ZoomAPIClient.swift */; };
+		A04FCAF5E9A4674EBCD74C9D /* OAuthToken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1E542CBD38122B2909CAC9 /* OAuthToken.swift */; };
+		A3F70FD03B156D62255DDABC /* TextInsertionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC43DD4965A5D19654FE3F87 /* TextInsertionService.swift */; };
+		BB953EF0CB9E9450EE55197E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65626DFBF45A2DED3BF9F520 /* SettingsView.swift */; };
+		BCD8B7A226E05AAF96994ED2 /* LocalCallbackServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A479FB5A889BCCC36A693A6 /* LocalCallbackServer.swift */; };
+		E1E1806C09475C443E13DAAE /* ZoomQuickMeetingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A1DAD2A8D3ABB3770DDCBCA /* ZoomQuickMeetingApp.swift */; };
+		EF18F0FD14500C97B6248007 /* CryptoKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B2CC7C81283AB3FEA8001B39 /* CryptoKit.framework */; };
+		FC7E4EED8C283CF6634B23D0 /* OAuthManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93CEC062984EF3FCF9576968 /* OAuthManager.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		E63AF7D137F58426675630EF /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 65B2B68CC287A8B1AC19DCC2 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F12510362E164FAB09BB5046;
+			remoteInfo = ZoomQuickMeeting;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0F52203CB33D278D31724BFF /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		187BA34394067485942FD42B /* KeychainManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainManager.swift; sourceTree = "<group>"; };
+		1A479FB5A889BCCC36A693A6 /* LocalCallbackServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalCallbackServer.swift; sourceTree = "<group>"; };
+		1DA8408FD4BA1B8A900B0426 /* ZoomQuickMeeting.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ZoomQuickMeeting.entitlements; sourceTree = "<group>"; };
+		2E1E542CBD38122B2909CAC9 /* OAuthToken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthToken.swift; sourceTree = "<group>"; };
+		3A1DAD2A8D3ABB3770DDCBCA /* ZoomQuickMeetingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomQuickMeetingApp.swift; sourceTree = "<group>"; };
+		40CBF2179F770F324452ADB6 /* ZoomMeeting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomMeeting.swift; sourceTree = "<group>"; };
+		5E1DF596A06D6DCA4DDEDF67 /* ZoomQuickMeeting.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZoomQuickMeeting.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		65626DFBF45A2DED3BF9F520 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		6BB90B8581FA34CB1ADF9B41 /* ZoomAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomAPIClient.swift; sourceTree = "<group>"; };
+		6D78FCB023293EAC3F8D3C67 /* KeychainManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainManagerTests.swift; sourceTree = "<group>"; };
+		8AA61A14BAA17C51DD46FF1C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		913390E4F7ECA4F1DC246808 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		93CEC062984EF3FCF9576968 /* OAuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthManager.swift; sourceTree = "<group>"; };
+		AC43DD4965A5D19654FE3F87 /* TextInsertionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInsertionService.swift; sourceTree = "<group>"; };
+		B2CC7C81283AB3FEA8001B39 /* CryptoKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = CryptoKit.framework; sourceTree = "<group>"; };
+		F863CA32B399D92C29153846 /* ZoomQuickMeetingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZoomQuickMeetingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3A3CD7C8C6B02CC3A7AC9B65 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EF18F0FD14500C97B6248007 /* CryptoKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		027289DD3BB15C8BB95A4673 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				913390E4F7ECA4F1DC246808 /* Info.plist */,
+				1DA8408FD4BA1B8A900B0426 /* ZoomQuickMeeting.entitlements */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		204E72E3AC7B9AED0B69BB6D /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				0F52203CB33D278D31724BFF /* OnboardingView.swift */,
+				65626DFBF45A2DED3BF9F520 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		26ECA96A4BBBC5CB6BFED049 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				5E1DF596A06D6DCA4DDEDF67 /* ZoomQuickMeeting.app */,
+				F863CA32B399D92C29153846 /* ZoomQuickMeetingTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		304EBDD01DBE7D46006928AF /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				2E1E542CBD38122B2909CAC9 /* OAuthToken.swift */,
+				40CBF2179F770F324452ADB6 /* ZoomMeeting.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		3C03C16F8766B2ED3D3E45E9 /* ZoomQuickMeeting */ = {
+			isa = PBXGroup;
+			children = (
+				D5F1F6D8FFC27CB60DD62624 /* App */,
+				304EBDD01DBE7D46006928AF /* Models */,
+				027289DD3BB15C8BB95A4673 /* Resources */,
+				64C20E4319E86DD1E752AE7A /* Services */,
+				204E72E3AC7B9AED0B69BB6D /* Views */,
+			);
+			path = ZoomQuickMeeting;
+			sourceTree = "<group>";
+		};
+		423D67F4B2313D7285AB9CED = {
+			isa = PBXGroup;
+			children = (
+				3C03C16F8766B2ED3D3E45E9 /* ZoomQuickMeeting */,
+				8053F6E7678FD858809137F8 /* ZoomQuickMeetingTests */,
+				6E528EE10046B655E624CAC8 /* Frameworks */,
+				26ECA96A4BBBC5CB6BFED049 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		64C20E4319E86DD1E752AE7A /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				187BA34394067485942FD42B /* KeychainManager.swift */,
+				1A479FB5A889BCCC36A693A6 /* LocalCallbackServer.swift */,
+				93CEC062984EF3FCF9576968 /* OAuthManager.swift */,
+				AC43DD4965A5D19654FE3F87 /* TextInsertionService.swift */,
+				6BB90B8581FA34CB1ADF9B41 /* ZoomAPIClient.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		6E528EE10046B655E624CAC8 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B2CC7C81283AB3FEA8001B39 /* CryptoKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		8053F6E7678FD858809137F8 /* ZoomQuickMeetingTests */ = {
+			isa = PBXGroup;
+			children = (
+				6D78FCB023293EAC3F8D3C67 /* KeychainManagerTests.swift */,
+			);
+			path = ZoomQuickMeetingTests;
+			sourceTree = "<group>";
+		};
+		D5F1F6D8FFC27CB60DD62624 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				8AA61A14BAA17C51DD46FF1C /* AppDelegate.swift */,
+				3A1DAD2A8D3ABB3770DDCBCA /* ZoomQuickMeetingApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		10BDA0D882233441A825DE8A /* ZoomQuickMeetingTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 95A8504BA79FC6E60EBDB41F /* Build configuration list for PBXNativeTarget "ZoomQuickMeetingTests" */;
+			buildPhases = (
+				79F3F588DE0852E21A388FF2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B902A73A6F9B19B0406A8A95 /* PBXTargetDependency */,
+			);
+			name = ZoomQuickMeetingTests;
+			packageProductDependencies = (
+			);
+			productName = ZoomQuickMeetingTests;
+			productReference = F863CA32B399D92C29153846 /* ZoomQuickMeetingTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F12510362E164FAB09BB5046 /* ZoomQuickMeeting */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 34F23A5A1D2A999D346234FD /* Build configuration list for PBXNativeTarget "ZoomQuickMeeting" */;
+			buildPhases = (
+				0253453CD0FC2279C8D22948 /* Sources */,
+				3A3CD7C8C6B02CC3A7AC9B65 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ZoomQuickMeeting;
+			packageProductDependencies = (
+			);
+			productName = ZoomQuickMeeting;
+			productReference = 5E1DF596A06D6DCA4DDEDF67 /* ZoomQuickMeeting.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		65B2B68CC287A8B1AC19DCC2 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					10BDA0D882233441A825DE8A = {
+						ProvisioningStyle = Automatic;
+					};
+					F12510362E164FAB09BB5046 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = B474FCC34AE9983020AB1674 /* Build configuration list for PBXProject "ZoomQuickMeeting" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 423D67F4B2313D7285AB9CED;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 26ECA96A4BBBC5CB6BFED049 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F12510362E164FAB09BB5046 /* ZoomQuickMeeting */,
+				10BDA0D882233441A825DE8A /* ZoomQuickMeetingTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0253453CD0FC2279C8D22948 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				06D0ADEC6BD9709E9F739397 /* AppDelegate.swift in Sources */,
+				82E4F8698CE584246937CD9E /* KeychainManager.swift in Sources */,
+				BCD8B7A226E05AAF96994ED2 /* LocalCallbackServer.swift in Sources */,
+				FC7E4EED8C283CF6634B23D0 /* OAuthManager.swift in Sources */,
+				A04FCAF5E9A4674EBCD74C9D /* OAuthToken.swift in Sources */,
+				8DFD2EB718474BF8489C0AC4 /* OnboardingView.swift in Sources */,
+				BB953EF0CB9E9450EE55197E /* SettingsView.swift in Sources */,
+				A3F70FD03B156D62255DDABC /* TextInsertionService.swift in Sources */,
+				95FF1488AEAB888CD4284BF5 /* ZoomAPIClient.swift in Sources */,
+				28A61FFCE249362255D9E119 /* ZoomMeeting.swift in Sources */,
+				E1E1806C09475C443E13DAAE /* ZoomQuickMeetingApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		79F3F588DE0852E21A388FF2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0922FC990C0344B5A12C1EA7 /* KeychainManagerTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B902A73A6F9B19B0406A8A95 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F12510362E164FAB09BB5046 /* ZoomQuickMeeting */;
+			targetProxy = E63AF7D137F58426675630EF /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		1638B56A55C268515037975E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zoomquickmeeting.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ZoomQuickMeeting.app/Contents/MacOS/ZoomQuickMeeting";
+			};
+			name = Debug;
+		};
+		3E00165A6BAFB4DAAAEBED17 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		7B299FF432CF4A4CACB26BE0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+		A26FA83FAED65DFC6050F7A5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ZoomQuickMeeting/Resources/ZoomQuickMeeting.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".\"",
+				);
+				INFOPLIST_FILE = ZoomQuickMeeting/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zoomquickmeeting.app;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Debug;
+		};
+		C33CC29CF9DCEA3C39B8E7F4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = ZoomQuickMeeting/Resources/ZoomQuickMeeting.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\".\"",
+				);
+				INFOPLIST_FILE = ZoomQuickMeeting/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zoomquickmeeting.app;
+				SDKROOT = macosx;
+				SWIFT_STRICT_CONCURRENCY = complete;
+			};
+			name = Release;
+		};
+		CD6DA7C7A926B1115BFC7510 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.zoomquickmeeting.tests;
+				SDKROOT = macosx;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ZoomQuickMeeting.app/Contents/MacOS/ZoomQuickMeeting";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		34F23A5A1D2A999D346234FD /* Build configuration list for PBXNativeTarget "ZoomQuickMeeting" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A26FA83FAED65DFC6050F7A5 /* Debug */,
+				C33CC29CF9DCEA3C39B8E7F4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		95A8504BA79FC6E60EBDB41F /* Build configuration list for PBXNativeTarget "ZoomQuickMeetingTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1638B56A55C268515037975E /* Debug */,
+				CD6DA7C7A926B1115BFC7510 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		B474FCC34AE9983020AB1674 /* Build configuration list for PBXProject "ZoomQuickMeeting" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7B299FF432CF4A4CACB26BE0 /* Debug */,
+				3E00165A6BAFB4DAAAEBED17 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 65B2B68CC287A8B1AC19DCC2 /* Project object */;
+}
