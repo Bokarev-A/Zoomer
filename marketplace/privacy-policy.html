@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Zoom Quick Meeting</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 16px;
+            line-height: 1.7;
+            color: #1a1a1a;
+            background: #fff;
+            max-width: 720px;
+            margin: 0 auto;
+            padding: 48px 24px 80px;
+        }
+        h1 { font-size: 2rem; margin-bottom: 8px; }
+        h2 { font-size: 1.2rem; margin: 36px 0 12px; color: #111; }
+        p  { margin-bottom: 16px; color: #333; }
+        ul { margin: 0 0 16px 24px; color: #333; }
+        ul li { margin-bottom: 6px; }
+        .meta { color: #888; font-size: 0.9rem; margin-bottom: 40px; }
+        .highlight {
+            background: #f0f7ff;
+            border-left: 3px solid #0066ff;
+            padding: 16px 20px;
+            border-radius: 4px;
+            margin-bottom: 24px;
+        }
+        a { color: #0066ff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        footer { margin-top: 60px; color: #aaa; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+
+<h1>Privacy Policy</h1>
+<p class="meta">Zoom Quick Meeting &nbsp;·&nbsp; Last updated: May 2025</p>
+
+<div class="highlight">
+    <strong>Summary:</strong> Zoom Quick Meeting does not collect, store, or share any personal data.
+    Your Zoom credentials are stored only on your device, in macOS Keychain.
+</div>
+
+<h2>1. About This App</h2>
+<p>
+    Zoom Quick Meeting is a native macOS application that allows users to create instant Zoom meetings
+    via the macOS right-click Services menu. The app communicates directly between your Mac and the
+    official Zoom API (<code>api.zoom.us</code>). There are no intermediate servers.
+</p>
+
+<h2>2. Data We Collect</h2>
+<p><strong>We collect no personal data.</strong> Specifically:</p>
+<ul>
+    <li>No analytics or usage tracking</li>
+    <li>No crash reports sent to external services</li>
+    <li>No account information stored on our servers (we have no servers)</li>
+    <li>No cookies, device identifiers, or advertising IDs</li>
+</ul>
+
+<h2>3. Data Stored Locally on Your Device</h2>
+<p>The app stores the following data <strong>locally on your Mac only</strong>:</p>
+<ul>
+    <li>
+        <strong>OAuth tokens</strong> (access token and refresh token) — stored in macOS Keychain
+        with the <code>kSecAttrAccessibleWhenUnlockedThisDeviceOnly</code> attribute.
+        This means tokens are never synced to iCloud or accessible from other devices.
+    </li>
+    <li>
+        <strong>App preferences</strong> (meeting topic, insert format, security settings) —
+        stored in macOS UserDefaults, local to your Mac.
+    </li>
+</ul>
+<p>
+    You can delete all stored data at any time by clicking "Sign Out" in the app's Settings,
+    or by uninstalling the app.
+</p>
+
+<h2>4. Zoom API Usage</h2>
+<p>
+    The app uses the Zoom API solely to:
+</p>
+<ul>
+    <li>Authenticate you via OAuth 2.0 with PKCE (no password is ever seen by this app)</li>
+    <li>Create instant Zoom meetings on your behalf (<code>POST /users/me/meetings</code>)</li>
+    <li>Display your name and email in the Settings screen (<code>GET /users/me</code>)</li>
+</ul>
+<p>
+    All API calls go directly from your Mac to <code>api.zoom.us</code> over HTTPS.
+    Zoom's own <a href="https://explore.zoom.us/en/privacy/" target="_blank">Privacy Policy</a>
+    applies to data processed by the Zoom platform.
+</p>
+
+<h2>5. OAuth Authorization Flow</h2>
+<p>
+    When you sign in, the app opens a temporary local HTTP server on
+    <code>127.0.0.1:3000</code> (loopback interface only — not accessible from your network)
+    to receive the OAuth authorization code. This server stops immediately after receiving the code.
+    Your Zoom password is never seen by this app.
+</p>
+
+<h2>6. Third-Party Services</h2>
+<p>
+    The app does not use any third-party SDKs, analytics frameworks, or advertising networks.
+    The only external service it communicates with is the official Zoom API.
+</p>
+
+<h2>7. Children's Privacy</h2>
+<p>
+    This app is not directed at children under 13. We do not knowingly collect
+    information from children.
+</p>
+
+<h2>8. Changes to This Policy</h2>
+<p>
+    If this policy changes, the updated version will be posted at this URL with a revised date.
+    Continued use of the app after changes constitutes acceptance of the updated policy.
+</p>
+
+<h2>9. Contact</h2>
+<p>
+    Questions about this privacy policy? Contact us at:
+    <a href="mailto:bokarev.work@gmail.com">bokarev.work@gmail.com</a>
+</p>
+
+<footer>
+    <p>Zoom Quick Meeting is not affiliated with Zoom Video Communications, Inc.</p>
+</footer>
+
+</body>
+</html>
