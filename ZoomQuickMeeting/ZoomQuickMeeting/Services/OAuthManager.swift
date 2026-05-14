@@ -41,9 +41,7 @@ final class OAuthManager: ObservableObject {
     private let tokenURL = URL(string: "https://zoom.us/oauth/token")!
     private let session: URLSession
 
-    var clientID: String {
-        UserDefaults.standard.string(forKey: "zoom_client_id") ?? "bqjf4_eHQbygxHABAHgwOQ"
-    }
+    var clientID: String { AppConstants.effectiveClientID }
 
     init(session: URLSession = .shared) {
         self.session = session

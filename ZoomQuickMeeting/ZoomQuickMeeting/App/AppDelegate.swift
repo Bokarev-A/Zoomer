@@ -15,6 +15,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         requestNotificationPermission()
         NSApp.servicesProvider = self
         NSUpdateDynamicServices()
+
+        // Открываем онбординг при первом запуске или если токен сброшен.
+        // Без авторизации приложение бесполезно — не ждём пока пользователь
+        // сам найдёт пункт меню «Войти в Zoom».
+        if !OAuthManager.shared.isAuthenticated {
+            openSettings()
+        }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {

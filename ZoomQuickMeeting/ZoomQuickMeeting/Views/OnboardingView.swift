@@ -1,110 +1,143 @@
 import SwiftUI
 
 struct OnboardingView: View {
-    @ObservedObject private var oauthManager = OAuthManager.shared
-    @State private var errorMessage: String?
-    @State private var showingError = false
-    @State private var showingServiceInstructions = false
+    @ObservedObject private var oauth = OAuthManager.shared
+    @State private var error: String?
 
     var body: some View {
-        VStack(spacing: 0) {
-            if oauthManager.isAuthenticated {
-                serviceSetupSection
-            } else {
-                loginSection
-            }
-        }
-        .alert("Ошибка авторизации", isPresented: $showingError) {
-            Button("OK") {}
-        } message: {
-            Text(errorMessage ?? "Неизвестная ошибка")
+        if oauth.isAuthenticated {
+            ServiceSetupView()
+        } else {
+            LoginView(error: $error)
         }
     }
+}
 
-    // MARK: - Шаг 1: Вход в Zoom
+// MARK: - Шаг 1: Войти в Zoom
 
-    private var loginSection: some View {
-        VStack(spacing: 24) {
-            Image(systemName: "video.circle.fill")
-                .font(.system(size: 72))
-                .foregroundStyle(.blue)
+private struct LoginView: View {
+    @ObservedObject private var oauth = OAuthManager.shared
+    @Binding var error: String?
 
-            Text("Zoom Quick Meeting")
-                .font(.largeTitle).bold()
+    var body: some View {
+        VStack(spacing: 32) {
+            Spacer()
 
-            Text("Создавайте Zoom-встречи одним кликом прямо из любого текстового поля")
-                .multilineTextAlignment(.center)
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: 340)
-
-            Divider()
-
-            VStack(alignment: .leading, spacing: 10) {
-                StepRow(number: "1", text: "Войдите в аккаунт Zoom")
-                StepRow(number: "2", text: "Включите Службу в Настройках → Клавиатура")
-                StepRow(number: "3", text: "Правый клик в текстовом поле → Создать Zoom-встречу")
+            // Логотип
+            ZStack {
+                Circle()
+                    .fill(.blue.opacity(0.12))
+                    .frame(width: 96, height: 96)
+                Image(systemName: "video.circle.fill")
+                    .font(.system(size: 56))
+                    .foregroundStyle(.blue)
             }
 
-            Divider()
+            // Заголовок
+            VStack(spacing: 8) {
+                Text("Zoom Quick Meeting")
+                    .font(.title).bold()
+                Text("Создавайте встречи мгновенно —\nправый клик в любом текстовом поле")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+            }
 
-            if oauthManager.isLoading {
-                ProgressView("Авторизация…")
-                    .controlSize(.regular)
+            // Кнопка входа
+            if oauth.isLoading {
+                VStack(spacing: 8) {
+                    ProgressView()
+                    Text("Открываем Zoom для авторизации…")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
+                .frame(height: 44)
             } else {
-                Button(action: startLogin) {
-                    Label("Войти в Zoom", systemImage: "person.badge.key")
-                        .frame(minWidth: 220)
+                Button(action: signIn) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "arrow.right.circle.fill")
+                        Text("Войти через Zoom")
+                            .fontWeight(.semibold)
+                    }
+                    .frame(minWidth: 220)
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
                 .keyboardShortcut(.return)
             }
+
+            // Ошибка
+            if let error {
+                Text(error)
+                    .font(.caption)
+                    .foregroundStyle(.red)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 320)
+            }
+
+            Spacer()
+
+            Text("Приложение не передаёт ваши данные третьим лицам.\nТокены хранятся только в Keychain на этом Mac.")
+                .font(.caption2)
+                .foregroundStyle(.tertiary)
+                .multilineTextAlignment(.center)
         }
         .padding(40)
-        .frame(width: 480)
+        .frame(width: 420)
     }
 
-    // MARK: - Шаг 2: Активация Service
+    private func signIn() {
+        error = nil
+        Task {
+            do {
+                try await oauth.startOAuthFlow()
+            } catch {
+                self.error = error.localizedDescription
+            }
+        }
+    }
+}
 
-    private var serviceSetupSection: some View {
+// MARK: - Шаг 2: Активировать Service
+
+struct ServiceSetupView: View {
+    var body: some View {
         VStack(spacing: 24) {
+            Spacer()
+
             Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 56))
+                .font(.system(size: 64))
                 .foregroundStyle(.green)
 
-            Text("Авторизация успешна!")
-                .font(.title2).bold()
+            VStack(spacing: 6) {
+                Text("Вы вошли в Zoom!")
+                    .font(.title2).bold()
+                Text("Осталось включить одну системную настройку")
+                    .foregroundStyle(.secondary)
+            }
 
-            Divider()
+            Divider().frame(maxWidth: 340)
 
             VStack(alignment: .leading, spacing: 16) {
-                Text("Активируйте Службу в macOS:")
-                    .font(.headline)
-
-                InstructionStep(
+                ServiceStep(
                     number: "1",
                     title: "Откройте настройки Служб",
                     detail: "Системные настройки → Клавиатура → Сочетания клавиш → Службы"
                 )
-                InstructionStep(
+                ServiceStep(
                     number: "2",
                     title: "Включите «Создать Zoom-встречу»",
-                    detail: "Раздел «Текст» → переключите тоггл"
+                    detail: "Раздел «Текст» — переключите тоггл"
                 )
-                InstructionStep(
+                ServiceStep(
                     number: "3",
-                    title: "Опционально: задайте горячую клавишу",
-                    detail: "Например ⌘⇧Z для быстрого вызова"
-                )
-                InstructionStep(
-                    number: "4",
-                    title: "Попробуйте!",
-                    detail: "Правый клик в TextEdit, Mail, Notes → Создать Zoom-встречу"
+                    title: "Готово!",
+                    detail: "Правый клик в TextEdit, Mail, Notes → Службы → Создать Zoom-встречу"
                 )
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: 340, alignment: .leading)
 
-            Divider()
+            Divider().frame(maxWidth: 340)
 
             HStack(spacing: 12) {
                 Button("Открыть настройки Служб") {
@@ -120,56 +153,30 @@ struct OnboardingView: View {
                 }
                 .controlSize(.large)
             }
+
+            Spacer()
         }
         .padding(40)
-        .frame(width: 480)
-    }
-
-    private func startLogin() {
-        Task {
-            do {
-                try await oauthManager.startOAuthFlow()
-            } catch {
-                errorMessage = error.localizedDescription
-                showingError = true
-            }
-        }
+        .frame(width: 420)
     }
 }
 
-// MARK: - Вспомогательные View
+// MARK: - Вспомогательный компонент
 
-private struct StepRow: View {
-    let number: String
-    let text: String
-
-    var body: some View {
-        Label {
-            Text(text)
-        } icon: {
-            Text(number)
-                .font(.caption.bold())
-                .foregroundStyle(.white)
-                .frame(width: 20, height: 20)
-                .background(Color.blue, in: Circle())
-        }
-    }
-}
-
-private struct InstructionStep: View {
+private struct ServiceStep: View {
     let number: String
     let title: String
     let detail: String
 
     var body: some View {
-        HStack(alignment: .top, spacing: 12) {
+        HStack(alignment: .top, spacing: 14) {
             Text(number)
                 .font(.caption.bold())
                 .foregroundStyle(.white)
                 .frame(width: 22, height: 22)
-                .background(Color.accentColor, in: Circle())
+                .background(.blue, in: Circle())
 
-            VStack(alignment: .leading, spacing: 2) {
+            VStack(alignment: .leading, spacing: 3) {
                 Text(title).fontWeight(.medium)
                 Text(detail)
                     .font(.caption)

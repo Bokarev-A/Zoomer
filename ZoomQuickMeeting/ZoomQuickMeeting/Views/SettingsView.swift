@@ -6,6 +6,7 @@ private enum SettingsSection: String, CaseIterable, Identifiable {
     case account  = "Учётная запись"
     case meeting  = "Параметры встречи"
     case format   = "Формат вставки"
+    case setup    = "Активация службы"
     case about    = "О программе"
 
     var id: String { rawValue }
@@ -15,6 +16,7 @@ private enum SettingsSection: String, CaseIterable, Identifiable {
         case .account: return "person.circle"
         case .meeting: return "video"
         case .format:  return "text.alignleft"
+        case .setup:   return "gear.badge.checkmark"
         case .about:   return "info.circle"
         }
     }
@@ -39,6 +41,7 @@ struct SettingsView: View {
                 case .account: AccountTab()
                 case .meeting: MeetingTab()
                 case .format:  FormatTab()
+                case .setup:   ServiceSetupView()
                 case .about:   AboutTab()
                 }
             }
@@ -53,10 +56,11 @@ struct SettingsView: View {
 
 private struct AccountTab: View {
     @ObservedObject private var oauthManager = OAuthManager.shared
-    @AppStorage("zoom_client_id") private var clientID = "bqjf4_eHQbygxHABAHgwOQ"
+    @AppStorage(AppConstants.clientIDOverrideKey) private var clientIDOverride = ""
     @State private var profile: ZoomUserProfile?
     @State private var isLoadingProfile = false
     @State private var profileError: String?
+    @State private var showDeveloperSettings = false
 
     var body: some View {
         Form {
@@ -77,16 +81,19 @@ private struct AccountTab: View {
                 }
             }
 
+            // Скрытый раздел для разработчиков / форков
             Section {
-                LabeledContent("Public Client ID") {
-                    TextField("Client ID", text: $clientID)
-                        .textFieldStyle(.roundedBorder)
-                        .frame(width: 220)
-                        .font(.system(.body, design: .monospaced))
+                DisclosureGroup("Для разработчиков", isExpanded: $showDeveloperSettings) {
+                    LabeledContent("Client ID override") {
+                        TextField(AppConstants.zoomClientID, text: $clientIDOverride)
+                            .textFieldStyle(.roundedBorder)
+                            .frame(width: 220)
+                            .font(.system(.body, design: .monospaced))
+                    }
+                    Text("Оставьте пустым чтобы использовать встроенный Client ID. Нужно только при форке проекта.")
+                        .font(.caption).foregroundStyle(.secondary)
                 }
-                Text("Создайте General App на marketplace.zoom.us и вставьте Public Client ID")
-                    .font(.caption).foregroundStyle(.secondary)
-            } header: { Text("Приложение Zoom") }
+            }
         }
         .formStyle(.grouped)
         .task(id: oauthManager.isAuthenticated) { await loadProfile() }
