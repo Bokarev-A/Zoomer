@@ -122,12 +122,12 @@ struct ServiceSetupView: View {
                 ServiceStep(
                     number: "1",
                     title: "Откройте настройки Служб",
-                    detail: "Системные настройки → Клавиатура → Сочетания клавиш → Службы"
+                    detail: "Нажмите кнопку ниже → Клавиатура → Сочетания клавиш → выберите «Службы» в левом списке"
                 )
                 ServiceStep(
                     number: "2",
                     title: "Включите «Создать Zoom-встречу»",
-                    detail: "Раздел «Текст» — переключите тоггл"
+                    detail: "Раздел «Текст» → включите тоггл напротив «Создать Zoom-встречу»"
                 )
                 ServiceStep(
                     number: "3",
@@ -141,9 +141,12 @@ struct ServiceSetupView: View {
 
             HStack(spacing: 12) {
                 Button("Открыть настройки Служб") {
-                    NSWorkspace.shared.open(
-                        URL(string: "x-apple.systempreferences:com.apple.preference.keyboard?Shortcuts")!
-                    )
+                    // На macOS 13+ «Сочетания клавиш» = x-apple.systempreferences:...?Shortcuts
+                    // Пробуем прямой URL; если не сработает — открываем Клавиатуру
+                    let shortcutsURL = URL(string: "x-apple.systempreferences:com.apple.preference.keyboard?Shortcuts")!
+                    if !NSWorkspace.shared.open(shortcutsURL) {
+                        NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.keyboard")!)
+                    }
                 }
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)

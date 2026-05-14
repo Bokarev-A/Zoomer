@@ -88,10 +88,13 @@ final class LocalCallbackServer: @unchecked Sendable {
 
             if let data, let request = String(data: data, encoding: .utf8) {
                 if let code = self.extractCode(from: request) {
-                    self.sendSuccessResponse(to: connection)
-                    connection.cancel()
-                    self.stopServer()
-                    self.resumeContinuation(with: .success(code))
+                    // Ждём завершения отправки (contentProcessed) прежде чем закрыть соединение.
+                    // Без этого браузер получает ERR_CONNECTION_REFUSED вместо страницы успеха.
+                    self.sendSuccessResponse(to: connection) { [weak self] in
+                        connection.cancel()
+                        self?.stopServer()
+                        self?.resumeContinuation(with: .success(code))
+                    }
                 } else {
                     connection.cancel()
                     self.stopServer()
@@ -126,7 +129,7 @@ final class LocalCallbackServer: @unchecked Sendable {
         return code
     }
 
-    private func sendSuccessResponse(to connection: NWConnection) {
+    private func sendSuccessResponse(to connection: NWConnection, completion: @escaping () -> Void) {
         let html = """
         <!DOCTYPE html>
         <html>
@@ -140,6 +143,12 @@ final class LocalCallbackServer: @unchecked Sendable {
         </html>
         """
         let response = "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: \(html.utf8.count)\r\nConnection: close\r\n\r\n\(html)"
-        connection.send(content: Data(response.utf8), completion: .idempotent)
+        // contentProcessed: вызываем completion только после того как данные реально отправлены
+        connection.send(
+            content: Data(response.utf8),
+            contentContext: .finalMessage,
+            isComplete: true,
+            completion: .contentProcessed { _ in completion() }
+        )
     }
 }
