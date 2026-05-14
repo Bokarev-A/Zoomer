@@ -2,6 +2,7 @@ import Foundation
 
 enum ZoomAPIError: LocalizedError {
     case unauthorized
+    case sessionExpired
     case rateLimited
     case serverError(Int)
     case decodingError
@@ -10,8 +11,9 @@ enum ZoomAPIError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .unauthorized: return "Необходима повторная авторизация"
-        case .rateLimited: return "Превышен лимит запросов Zoom API (429)"
-        case .serverError(let code): return "Ошибка сервера Zoom: \(code)"
+        case .sessionExpired: return "Сессия истекла. Требуется повторный вход."
+        case .rateLimited: return "Превышен лимит запросов Zoom API (429). Попробуйте позже."
+        case .serverError(let code): return "Ошибка сервера Zoom (\(code)). Попробуйте позже."
         case .decodingError: return "Не удалось обработать ответ Zoom API"
         case .networkError(let err): return "Ошибка сети: \(err.localizedDescription)"
         }
@@ -21,16 +23,44 @@ enum ZoomAPIError: LocalizedError {
 @MainActor
 final class ZoomAPIClient {
     static let shared = ZoomAPIClient()
-    private let baseURL = URL(string: "https://api.zoom.us/v2")!
 
-    private init() {}
+    private let baseURL = URL(string: "https://api.zoom.us/v2")!
+    private let session: URLSession
+
+    init(session: URLSession = .shared) {
+        self.session = session
+    }
 
     func createMeeting(
         topic: String = "Быстрая встреча",
         joinBeforeHost: Bool = true,
         waitingRoom: Bool = false
     ) async throws -> ZoomMeeting {
-        let accessToken = try await OAuthManager.shared.getValidToken()
+        do {
+            return try await performCreateMeeting(
+                topic: topic,
+                joinBeforeHost: joinBeforeHost,
+                waitingRoom: waitingRoom,
+                forceRefresh: false
+            )
+        } catch ZoomAPIError.unauthorized {
+            // Принудительный refresh + одна повторная попытка
+            return try await performCreateMeeting(
+                topic: topic,
+                joinBeforeHost: joinBeforeHost,
+                waitingRoom: waitingRoom,
+                forceRefresh: true
+            )
+        }
+    }
+
+    private func performCreateMeeting(
+        topic: String,
+        joinBeforeHost: Bool,
+        waitingRoom: Bool,
+        forceRefresh: Bool
+    ) async throws -> ZoomMeeting {
+        let accessToken = try await OAuthManager.shared.getValidToken(forceRefresh: forceRefresh)
 
         let url = baseURL.appendingPathComponent("users/me/meetings")
         var request = URLRequest(url: url)
@@ -48,7 +78,7 @@ final class ZoomAPIClient {
         )
         request.httpBody = try JSONEncoder().encode(body)
 
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await session.data(for: request)
 
         guard let httpResponse = response as? HTTPURLResponse else {
             throw ZoomAPIError.networkError(URLError(.badServerResponse))

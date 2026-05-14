@@ -10,10 +10,13 @@
 		06D0ADEC6BD9709E9F739397 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AA61A14BAA17C51DD46FF1C /* AppDelegate.swift */; };
 		0922FC990C0344B5A12C1EA7 /* KeychainManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D78FCB023293EAC3F8D3C67 /* KeychainManagerTests.swift */; };
 		28A61FFCE249362255D9E119 /* ZoomMeeting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40CBF2179F770F324452ADB6 /* ZoomMeeting.swift */; };
+		5A584B32702FA0825098361F /* MockURLProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E3C4CC3975AEF408D6274B5 /* MockURLProtocol.swift */; };
 		82E4F8698CE584246937CD9E /* KeychainManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 187BA34394067485942FD42B /* KeychainManager.swift */; };
+		85FE9C02C69DE0DF22DC068B /* OAuthManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBE0436CB056415C4D740957 /* OAuthManagerTests.swift */; };
 		8DFD2EB718474BF8489C0AC4 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F52203CB33D278D31724BFF /* OnboardingView.swift */; };
 		95FF1488AEAB888CD4284BF5 /* ZoomAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6BB90B8581FA34CB1ADF9B41 /* ZoomAPIClient.swift */; };
 		A04FCAF5E9A4674EBCD74C9D /* OAuthToken.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2E1E542CBD38122B2909CAC9 /* OAuthToken.swift */; };
+		A3A530C82B6102C899E5B186 /* ZoomAPIClientTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D83E66AA57B33AA686DE4F4 /* ZoomAPIClientTests.swift */; };
 		A3F70FD03B156D62255DDABC /* TextInsertionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC43DD4965A5D19654FE3F87 /* TextInsertionService.swift */; };
 		BB953EF0CB9E9450EE55197E /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65626DFBF45A2DED3BF9F520 /* SettingsView.swift */; };
 		BCD8B7A226E05AAF96994ED2 /* LocalCallbackServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A479FB5A889BCCC36A693A6 /* LocalCallbackServer.swift */; };
@@ -40,15 +43,18 @@
 		2E1E542CBD38122B2909CAC9 /* OAuthToken.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthToken.swift; sourceTree = "<group>"; };
 		3A1DAD2A8D3ABB3770DDCBCA /* ZoomQuickMeetingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomQuickMeetingApp.swift; sourceTree = "<group>"; };
 		40CBF2179F770F324452ADB6 /* ZoomMeeting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomMeeting.swift; sourceTree = "<group>"; };
+		4D83E66AA57B33AA686DE4F4 /* ZoomAPIClientTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomAPIClientTests.swift; sourceTree = "<group>"; };
 		5E1DF596A06D6DCA4DDEDF67 /* ZoomQuickMeeting.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZoomQuickMeeting.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		65626DFBF45A2DED3BF9F520 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		6BB90B8581FA34CB1ADF9B41 /* ZoomAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZoomAPIClient.swift; sourceTree = "<group>"; };
 		6D78FCB023293EAC3F8D3C67 /* KeychainManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainManagerTests.swift; sourceTree = "<group>"; };
 		8AA61A14BAA17C51DD46FF1C /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		8E3C4CC3975AEF408D6274B5 /* MockURLProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockURLProtocol.swift; sourceTree = "<group>"; };
 		913390E4F7ECA4F1DC246808 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		93CEC062984EF3FCF9576968 /* OAuthManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthManager.swift; sourceTree = "<group>"; };
 		AC43DD4965A5D19654FE3F87 /* TextInsertionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInsertionService.swift; sourceTree = "<group>"; };
 		B2CC7C81283AB3FEA8001B39 /* CryptoKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = CryptoKit.framework; sourceTree = "<group>"; };
+		EBE0436CB056415C4D740957 /* OAuthManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthManagerTests.swift; sourceTree = "<group>"; };
 		F863CA32B399D92C29153846 /* ZoomQuickMeetingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZoomQuickMeetingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -146,6 +152,9 @@
 			isa = PBXGroup;
 			children = (
 				6D78FCB023293EAC3F8D3C67 /* KeychainManagerTests.swift */,
+				8E3C4CC3975AEF408D6274B5 /* MockURLProtocol.swift */,
+				EBE0436CB056415C4D740957 /* OAuthManagerTests.swift */,
+				4D83E66AA57B33AA686DE4F4 /* ZoomAPIClientTests.swift */,
 			);
 			path = ZoomQuickMeetingTests;
 			sourceTree = "<group>";
@@ -259,6 +268,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				0922FC990C0344B5A12C1EA7 /* KeychainManagerTests.swift in Sources */,
+				5A584B32702FA0825098361F /* MockURLProtocol.swift in Sources */,
+				85FE9C02C69DE0DF22DC068B /* OAuthManagerTests.swift in Sources */,
+				A3A530C82B6102C899E5B186 /* ZoomAPIClientTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -50,7 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 NSPasteboard.general.setString(text, forType: .string)
 
                 showNotification(title: "Встреча создана", body: meeting.joinURL)
-            } catch OAuthError.noTokenStored, KeychainError.itemNotFound {
+            } catch OAuthError.noTokenStored, OAuthError.sessionExpired, KeychainError.itemNotFound {
                 openSettings()
             } catch {
                 showAlert(title: "Ошибка", message: error.localizedDescription)

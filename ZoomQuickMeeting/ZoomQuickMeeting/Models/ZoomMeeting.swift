@@ -16,12 +16,18 @@ struct ZoomMeeting: Codable {
     }
 }
 
-struct CreateMeetingRequest: Encodable {
+struct CreateMeetingRequest: Codable {
     let topic: String
-    let type: Int = 1
+    let type: Int
     let settings: MeetingSettings
 
-    struct MeetingSettings: Encodable {
+    init(topic: String, settings: MeetingSettings) {
+        self.topic = topic
+        self.type = 1
+        self.settings = settings
+    }
+
+    struct MeetingSettings: Codable {
         let joinBeforeHost: Bool
         let waitingRoom: Bool
         let approvalType: Int

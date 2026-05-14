@@ -7,6 +7,7 @@ enum OAuthError: LocalizedError {
     case authorizationFailed(String)
     case tokenExchangeFailed(String)
     case refreshFailed(String)
+    case sessionExpired
     case noTokenStored
 
     var errorDescription: String? {
@@ -15,6 +16,7 @@ enum OAuthError: LocalizedError {
         case .authorizationFailed(let msg): return "Ошибка авторизации: \(msg)"
         case .tokenExchangeFailed(let msg): return "Ошибка получения токена: \(msg)"
         case .refreshFailed(let msg): return "Ошибка обновления токена: \(msg)"
+        case .sessionExpired: return "Сессия истекла. Требуется повторная авторизация."
         case .noTokenStored: return "Токен не найден. Выполните вход."
         }
     }
@@ -31,13 +33,15 @@ final class OAuthManager: ObservableObject {
     private let keychainManager = KeychainManager.shared
     private let redirectURI = "http://localhost:3000"
     private let tokenURL = URL(string: "https://zoom.us/oauth/token")!
+    private let session: URLSession
 
-    private var clientID: String {
+    var clientID: String {
         UserDefaults.standard.string(forKey: "zoom_client_id") ?? "bqjf4_eHQbygxHABAHgwOQ"
     }
 
-    private init() {
-        isAuthenticated = keychainManager.hasToken()
+    init(session: URLSession = .shared) {
+        self.session = session
+        isAuthenticated = KeychainManager.shared.hasToken()
     }
 
     func startOAuthFlow() async throws {
@@ -73,22 +77,33 @@ final class OAuthManager: ObservableObject {
         isAuthenticated = true
     }
 
-    func getValidToken() async throws -> String {
-        let token = try keychainManager.loadToken()
-
-        if token.isExpired {
-            let refreshed = try await refreshToken(token.refreshToken)
-            try keychainManager.saveToken(refreshed)
-            return refreshed.accessToken
+    /// Возвращает действующий access_token, при необходимости обновляя его.
+    /// При `forceRefresh: true` игнорирует время жизни и принудительно обновляет.
+    func getValidToken(forceRefresh: Bool = false) async throws -> String {
+        guard let token = try? keychainManager.loadToken() else {
+            throw OAuthError.noTokenStored
         }
 
-        return token.accessToken
+        guard token.isExpired || forceRefresh else {
+            return token.accessToken
+        }
+
+        do {
+            let refreshed = try await performRefresh(token.refreshToken)
+            try keychainManager.saveToken(refreshed)
+            return refreshed.accessToken
+        } catch OAuthError.sessionExpired {
+            logout()
+            throw OAuthError.sessionExpired
+        }
     }
 
     func logout() {
         try? keychainManager.deleteToken()
         isAuthenticated = false
     }
+
+    // MARK: - Private networking
 
     private func exchangeCodeForToken(code: String, codeVerifier: String) async throws -> OAuthToken {
         var request = URLRequest(url: tokenURL)
@@ -105,19 +120,17 @@ final class OAuthManager: ObservableObject {
 
         request.httpBody = params.data(using: .utf8)
 
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await session.data(for: request)
 
         guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
             let body = String(data: data, encoding: .utf8) ?? "unknown error"
             throw OAuthError.tokenExchangeFailed(body)
         }
 
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        return try decoder.decode(OAuthToken.self, from: data)
+        return try decodeToken(from: data)
     }
 
-    private func refreshToken(_ refreshToken: String) async throws -> OAuthToken {
+    private func performRefresh(_ refreshToken: String) async throws -> OAuthToken {
         var request = URLRequest(url: tokenURL)
         request.httpMethod = "POST"
         request.setValue("application/x-www-form-urlencoded", forHTTPHeaderField: "Content-Type")
@@ -130,19 +143,36 @@ final class OAuthManager: ObservableObject {
 
         request.httpBody = params.data(using: .utf8)
 
-        let (data, response) = try await URLSession.shared.data(for: request)
+        let (data, response) = try await session.data(for: request)
 
-        guard let httpResponse = response as? HTTPURLResponse, httpResponse.statusCode == 200 else {
+        guard let httpResponse = response as? HTTPURLResponse else {
+            throw OAuthError.refreshFailed("Нет ответа от сервера")
+        }
+
+        // Zoom возвращает 400 или 401, когда refresh_token истёк
+        if httpResponse.statusCode == 400 || httpResponse.statusCode == 401 {
+            throw OAuthError.sessionExpired
+        }
+
+        guard httpResponse.statusCode == 200 else {
             let body = String(data: data, encoding: .utf8) ?? "unknown error"
             throw OAuthError.refreshFailed(body)
         }
 
-        let decoder = JSONDecoder()
-        decoder.dateDecodingStrategy = .iso8601
-        return try decoder.decode(OAuthToken.self, from: data)
+        return try decodeToken(from: data)
     }
 
-    // PKCE helpers
+    private func decodeToken(from data: Data) throws -> OAuthToken {
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        do {
+            return try decoder.decode(OAuthToken.self, from: data)
+        } catch {
+            throw OAuthError.tokenExchangeFailed("Не удалось декодировать токен: \(error)")
+        }
+    }
+
+    // MARK: - PKCE helpers
 
     private func generateCodeVerifier() -> String {
         var bytes = [UInt8](repeating: 0, count: 32)
