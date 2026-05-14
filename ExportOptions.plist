@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Распространение вне App Store: требует Developer ID Application сертификат -->
+    <key>method</key>
+    <string>developer-id</string>
+
+    <!-- Замените на ваш Team ID (найти: developer.apple.com → Membership → Team ID) -->
+    <key>teamID</key>
+    <string>XXXXXXXXXX</string>
+
+    <key>signingStyle</key>
+    <string>automatic</string>
+
+    <!-- Hardened Runtime обязателен для нотарификации -->
+    <key>hardcodedRuntimeVersion</key>
+    <string>13.0</string>
+
+    <key>stripSwiftSymbols</key>
+    <true/>
+
+    <key>uploadBitcode</key>
+    <false/>
+
+    <key>compileBitcode</key>
+    <false/>
+</dict>
+</plist>
