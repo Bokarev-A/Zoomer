@@ -74,6 +74,10 @@ final class OAuthManager: ObservableObject {
             throw OAuthError.authorizationFailed("Не удалось сформировать URL авторизации")
         }
 
+        // Сначала стартуем сервер и ждём .ready — только потом открываем браузер.
+        // Иначе Zoom может сделать редирект до того как порт 3000 занят.
+        try await callbackServer.start()
+
         NSWorkspace.shared.open(authURL)
 
         let code = try await callbackServer.waitForAuthorizationCode()

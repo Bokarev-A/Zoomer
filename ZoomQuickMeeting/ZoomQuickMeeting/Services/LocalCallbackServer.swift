@@ -18,32 +18,59 @@ enum LocalCallbackServerError: LocalizedError {
 final class LocalCallbackServer {
     private let port: UInt16 = 3000
     private var listener: NWListener?
-    private var continuation: CheckedContinuation<String, Error>?
+    private var codeContinuation: CheckedContinuation<String, Error>?
 
-    func waitForAuthorizationCode() async throws -> String {
-        try await withCheckedThrowingContinuation { continuation in
-            self.continuation = continuation
+    /// Стартует сервер и ждёт пока порт реально занят (состояние .ready).
+    /// Вызывать ДО открытия браузера.
+    func start() async throws {
+        try await withCheckedThrowingContinuation { (cont: CheckedContinuation<Void, Error>) in
             do {
-                try startServer()
+                let params = NWParameters.tcp
+                params.requiredLocalEndpoint = NWEndpoint.hostPort(
+                    host: NWEndpoint.Host("127.0.0.1"),
+                    port: NWEndpoint.Port(rawValue: port)!
+                )
+
+                listener = try NWListener(using: params)
+                listener?.newConnectionHandler = { [weak self] connection in
+                    self?.handleConnection(connection)
+                }
+
+                // Ждём .ready — только после этого порт реально принимает соединения
+                listener?.stateUpdateHandler = { state in
+                    switch state {
+                    case .ready:
+                        cont.resume()
+                    case .failed(let error):
+                        cont.resume(throwing: error)
+                    case .cancelled:
+                        cont.resume(throwing: LocalCallbackServerError.serverStartFailed)
+                    default:
+                        break
+                    }
+                }
+
+                listener?.start(queue: .global(qos: .userInitiated))
             } catch {
-                continuation.resume(throwing: error)
+                cont.resume(throwing: error)
             }
         }
     }
 
-    private func startServer() throws {
-        let params = NWParameters.tcp
-        params.requiredLocalEndpoint = NWEndpoint.hostPort(
-            host: NWEndpoint.Host("127.0.0.1"),
-            port: NWEndpoint.Port(rawValue: port)!
-        )
-
-        listener = try NWListener(using: params)
-        listener?.newConnectionHandler = { [weak self] connection in
-            self?.handleConnection(connection)
+    /// Ждёт входящего GET-запроса с ?code=XXX и возвращает код.
+    /// Вызывать ПОСЛЕ start() и ПОСЛЕ открытия браузера.
+    func waitForAuthorizationCode() async throws -> String {
+        try await withCheckedThrowingContinuation { continuation in
+            self.codeContinuation = continuation
         }
-        listener?.start(queue: .global(qos: .userInitiated))
     }
+
+    func stopServer() {
+        listener?.cancel()
+        listener = nil
+    }
+
+    // MARK: - Private
 
     private func handleConnection(_ connection: NWConnection) {
         connection.start(queue: .global(qos: .userInitiated))
@@ -55,34 +82,30 @@ final class LocalCallbackServer {
                     self.sendSuccessResponse(to: connection)
                     connection.cancel()
                     self.stopServer()
-                    self.continuation?.resume(returning: code)
-                    self.continuation = nil
+                    self.codeContinuation?.resume(returning: code)
+                    self.codeContinuation = nil
                 } else {
                     connection.cancel()
                     self.stopServer()
-                    self.continuation?.resume(throwing: LocalCallbackServerError.invalidCallback)
-                    self.continuation = nil
+                    self.codeContinuation?.resume(throwing: LocalCallbackServerError.invalidCallback)
+                    self.codeContinuation = nil
                 }
             } else if let error {
                 connection.cancel()
                 self.stopServer()
-                self.continuation?.resume(throwing: error)
-                self.continuation = nil
+                self.codeContinuation?.resume(throwing: error)
+                self.codeContinuation = nil
             }
         }
     }
 
     private func extractCode(from httpRequest: String) -> String? {
-        // HTTP GET line format: "GET /?code=XXX HTTP/1.1"
         guard let firstLine = httpRequest.components(separatedBy: "\r\n").first else { return nil }
         let parts = firstLine.components(separatedBy: " ")
-        guard parts.count >= 2 else { return nil }
-
-        let path = parts[1]
-        guard let urlComponents = URLComponents(string: "http://localhost" + path),
-              let codeItem = urlComponents.queryItems?.first(where: { $0.name == "code" }),
-              let code = codeItem.value else { return nil }
-
+        guard parts.count >= 2,
+              let urlComponents = URLComponents(string: "http://localhost" + parts[1]),
+              let code = urlComponents.queryItems?.first(where: { $0.name == "code" })?.value
+        else { return nil }
         return code
     }
 
@@ -91,27 +114,15 @@ final class LocalCallbackServer {
         <!DOCTYPE html>
         <html>
         <head><meta charset="utf-8"><title>Zoom Quick Meeting</title></head>
-        <body style="font-family:-apple-system;text-align:center;padding:60px">
-        <h1>✅ Авторизация успешна</h1>
-        <p>Вернитесь в приложение Zoom Quick Meeting.</p>
-        <script>window.close();</script>
+        <body style="font-family:-apple-system;text-align:center;padding:60px;background:#1a1a1a;color:#fff">
+        <h1 style="font-size:48px">✅</h1>
+        <h2>Авторизация успешна</h2>
+        <p style="color:#aaa">Вернитесь в приложение Zoom Quick Meeting.<br>Это окно можно закрыть.</p>
+        <script>setTimeout(()=>window.close(),2000)</script>
         </body>
         </html>
         """
-        let response = """
-        HTTP/1.1 200 OK\r\n\
-        Content-Type: text/html; charset=utf-8\r\n\
-        Content-Length: \(html.utf8.count)\r\n\
-        Connection: close\r\n\
-        \r\n\
-        \(html)
-        """
-        let responseData = Data(response.utf8)
-        connection.send(content: responseData, completion: .idempotent)
-    }
-
-    func stopServer() {
-        listener?.cancel()
-        listener = nil
+        let response = "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: \(html.utf8.count)\r\nConnection: close\r\n\r\n\(html)"
+        connection.send(content: Data(response.utf8), completion: .idempotent)
     }
 }
