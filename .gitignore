@@ -5,6 +5,8 @@ xcuserdata/
 *.moved-aside
 DerivedData/
 *.hmap
+
+# App packaging
 *.ipa
 *.dSYM.zip
 *.dSYM
@@ -16,6 +18,18 @@ build/
 # Swift Package Manager
 .build/
 .swiftpm/
+
+# CocoaPods
+Pods/
+
+# Carthage
+Carthage/Build/
+
+# fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
 
 # macOS
 .DS_Store
