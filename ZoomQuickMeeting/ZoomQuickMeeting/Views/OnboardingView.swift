@@ -122,16 +122,21 @@ struct ServiceSetupView: View {
                 VStack(alignment: .leading, spacing: 14) {
                     ServiceStep(
                         number: "1",
-                        title: "Откройте настройки Служб",
-                        detail: "Нажмите кнопку ниже → Клавиатура → Сочетания клавиш → «Службы»"
+                        title: "Откройте Системные настройки",
+                        detail: "Нажмите кнопку ниже → в левом меню откроется «Клавиатура»"
                     )
                     ServiceStep(
                         number: "2",
+                        title: "Выберите «Службы» в сайдбаре",
+                        detail: "Прокрутите левый список до пункта «Службы» и нажмите его"
+                    )
+                    ServiceStep(
+                        number: "3",
                         title: "Включите «Создать Zoom-встречу»",
                         detail: "Раздел «Текст» → включите тоггл"
                     )
                     ServiceStep(
-                        number: "3",
+                        number: "4",
                         title: "Готово!",
                         detail: "Правый клик в TextEdit, Mail, Notes → Службы"
                     )
@@ -141,10 +146,15 @@ struct ServiceSetupView: View {
                 Divider().frame(maxWidth: 340)
 
                 HStack(spacing: 12) {
-                    Button("Открыть настройки Служб") {
-                        let shortcutsURL = URL(string: "x-apple.systempreferences:com.apple.preference.keyboard?Shortcuts")!
-                        if !NSWorkspace.shared.open(shortcutsURL) {
-                            NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.keyboard")!)
+                    Button("Открыть Системные настройки") {
+                        // Пробуем открыть прямо на вкладке Службы, иначе на Клавиатуре
+                        let urls = [
+                            "x-apple.systempreferences:com.apple.preference.keyboard?Services",
+                            "x-apple.systempreferences:com.apple.preference.keyboard"
+                        ]
+                        for urlString in urls {
+                            if let url = URL(string: urlString),
+                               NSWorkspace.shared.open(url) { break }
                         }
                     }
                     .buttonStyle(.borderedProminent)
