@@ -102,65 +102,65 @@ private struct LoginView: View {
 
 struct ServiceSetupView: View {
     var body: some View {
-        VStack(spacing: 24) {
-            Spacer()
+        ScrollView {
+            VStack(spacing: 20) {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 56))
+                    .foregroundStyle(.green)
+                    .padding(.top, 24)
 
-            Image(systemName: "checkmark.circle.fill")
-                .font(.system(size: 64))
-                .foregroundStyle(.green)
+                VStack(spacing: 6) {
+                    Text("Вы вошли в Zoom!")
+                        .font(.title2).bold()
+                    Text("Осталось включить одну системную настройку")
+                        .foregroundStyle(.secondary)
+                        .multilineTextAlignment(.center)
+                }
 
-            VStack(spacing: 6) {
-                Text("Вы вошли в Zoom!")
-                    .font(.title2).bold()
-                Text("Осталось включить одну системную настройку")
-                    .foregroundStyle(.secondary)
-            }
+                Divider().frame(maxWidth: 340)
 
-            Divider().frame(maxWidth: 340)
+                VStack(alignment: .leading, spacing: 14) {
+                    ServiceStep(
+                        number: "1",
+                        title: "Откройте настройки Служб",
+                        detail: "Нажмите кнопку ниже → Клавиатура → Сочетания клавиш → «Службы»"
+                    )
+                    ServiceStep(
+                        number: "2",
+                        title: "Включите «Создать Zoom-встречу»",
+                        detail: "Раздел «Текст» → включите тоггл"
+                    )
+                    ServiceStep(
+                        number: "3",
+                        title: "Готово!",
+                        detail: "Правый клик в TextEdit, Mail, Notes → Службы"
+                    )
+                }
+                .frame(maxWidth: 340, alignment: .leading)
 
-            VStack(alignment: .leading, spacing: 16) {
-                ServiceStep(
-                    number: "1",
-                    title: "Откройте настройки Служб",
-                    detail: "Нажмите кнопку ниже → Клавиатура → Сочетания клавиш → выберите «Службы» в левом списке"
-                )
-                ServiceStep(
-                    number: "2",
-                    title: "Включите «Создать Zoom-встречу»",
-                    detail: "Раздел «Текст» → включите тоггл напротив «Создать Zoom-встречу»"
-                )
-                ServiceStep(
-                    number: "3",
-                    title: "Готово!",
-                    detail: "Правый клик в TextEdit, Mail, Notes → Службы → Создать Zoom-встречу"
-                )
-            }
-            .frame(maxWidth: 340, alignment: .leading)
+                Divider().frame(maxWidth: 340)
 
-            Divider().frame(maxWidth: 340)
-
-            HStack(spacing: 12) {
-                Button("Открыть настройки Служб") {
-                    // На macOS 13+ «Сочетания клавиш» = x-apple.systempreferences:...?Shortcuts
-                    // Пробуем прямой URL; если не сработает — открываем Клавиатуру
-                    let shortcutsURL = URL(string: "x-apple.systempreferences:com.apple.preference.keyboard?Shortcuts")!
-                    if !NSWorkspace.shared.open(shortcutsURL) {
-                        NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.keyboard")!)
+                HStack(spacing: 12) {
+                    Button("Открыть настройки Служб") {
+                        let shortcutsURL = URL(string: "x-apple.systempreferences:com.apple.preference.keyboard?Shortcuts")!
+                        if !NSWorkspace.shared.open(shortcutsURL) {
+                            NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.keyboard")!)
+                        }
                     }
-                }
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
 
-                Button("Готово") {
-                    NSApp.keyWindow?.close()
+                    Button("Готово") {
+                        NSApp.keyWindow?.close()
+                    }
+                    .controlSize(.large)
                 }
-                .controlSize(.large)
+
+                .padding(.bottom, 24)
             }
-
-            Spacer()
+            .padding(.horizontal, 32)
+            .frame(maxWidth: .infinity)
         }
-        .padding(40)
-        .frame(width: 420)
     }
 }
 

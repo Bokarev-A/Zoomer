@@ -2,14 +2,20 @@ import SwiftUI
 
 // MARK: - Навигация
 
-private enum SettingsSection: String, CaseIterable, Identifiable {
-    case account  = "Учётная запись"
-    case meeting  = "Параметры встречи"
-    case format   = "Формат вставки"
-    case setup    = "Активация службы"
-    case about    = "О программе"
+private enum SettingsSection: CaseIterable, Identifiable {
+    case account, meeting, format, setup, about
 
-    var id: String { rawValue }
+    var id: Self { self }
+
+    var label: String {
+        switch self {
+        case .account: return "Учётная запись"
+        case .meeting: return "Встреча"
+        case .format:  return "Формат вставки"
+        case .setup:   return "Активация"
+        case .about:   return "О программе"
+        }
+    }
 
     var icon: String {
         switch self {
@@ -26,15 +32,17 @@ private enum SettingsSection: String, CaseIterable, Identifiable {
 
 struct SettingsView: View {
     @State private var selection: SettingsSection = .account
+    // Фиксируем сайдбар открытым — по умолчанию NavigationSplitView может его скрыть
+    @State private var columnVisibility: NavigationSplitViewVisibility = .all
 
     var body: some View {
-        NavigationSplitView {
+        NavigationSplitView(columnVisibility: $columnVisibility) {
             List(SettingsSection.allCases, selection: $selection) { section in
-                Label(section.rawValue, systemImage: section.icon)
+                Label(section.label, systemImage: section.icon)
                     .tag(section)
             }
             .listStyle(.sidebar)
-            .navigationSplitViewColumnWidth(min: 160, ideal: 170, max: 200)
+            .navigationSplitViewColumnWidth(min: 170, ideal: 185, max: 200)
         } detail: {
             Group {
                 switch selection {
@@ -48,7 +56,7 @@ struct SettingsView: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .navigationSplitViewStyle(.balanced)
-        .frame(width: 560, height: 360)
+        .frame(width: 600, height: 400)
     }
 }
 
