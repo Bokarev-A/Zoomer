@@ -1,6 +1,6 @@
-# Zoom Quick Meeting
+# Zoomer
 
-Нативное macOS-приложение, которое добавляет пункт **«Создать Zoom-встречу»** в контекстное меню (правый клик) любого текстового поля. Одно действие — готовая ссылка на встречу вставлена в нужное место.
+Нативное macOS-приложение для мгновенного создания Zoom-встреч. Правый клик в любом текстовом поле → **Службы → Создать Zoom-встречу** — ссылка вставляется автоматически.
 
 ## Возможности
 
@@ -10,7 +10,7 @@
 - **Автообновление токена** — авторизация сохраняется, токен обновляется автоматически
 - **Кастомный шаблон вставки** — только ссылка / ссылка + пароль / свой формат
 - **Локализация** — русский и английский интерфейс
-- **Безопасность** — токены хранятся только в Keychain (kSecAttrAccessibleWhenUnlockedThisDeviceOnly)
+- **Безопасность** — токены хранятся только в Keychain (`kSecAttrAccessibleWhenUnlockedThisDeviceOnly`)
 
 ## Совместимость
 
@@ -20,91 +20,46 @@
 | Telegram, Slack, Discord (native) | ✅ Полная (NSService) |
 | Chrome / Safari | ⚠️ Только через menu bar (копирует в буфер) |
 
-**Требования:** macOS 13.0 Ventura и новее · Apple Silicon и Intel
+**Требования:** macOS 13.0 Ventura и новее · Apple Silicon и Intel (Universal Binary)
 
 ## Установка
 
 ### Из DMG (рекомендуется)
 
-1. Скачайте `ZoomQuickMeeting.dmg` из [Releases](../../releases)
+1. Скачайте `Zoomer.dmg` из [Releases](../../releases)
 2. Откройте DMG, перетащите приложение в `/Applications`
-3. Запустите — следуйте инструкциям Onboarding
+3. Запустите → войдите в Zoom
 
 ### Сборка из исходников
 
 ```bash
-# Зависимости
 brew install xcodegen
 
-# Клонировать
-git clone https://github.com/you/zoom-quick-meeting
-cd zoom-quick-meeting/ZoomQuickMeeting
+git clone https://github.com/Bokarev-A/Zoomer.git
+cd Zoomer/ZoomQuickMeeting
 
-# Сгенерировать Xcode-проект и открыть
 xcodegen generate
 open ZoomQuickMeeting.xcodeproj
 ```
 
-## Настройка Zoom App
-
-Приложение использует ваш собственный Zoom App — так нет лимитов и зависимости от чужой инфраструктуры.
-
-1. Зайдите на [marketplace.zoom.us](https://marketplace.zoom.us)
-2. **Develop → Build App → General App**
-3. В разделе **Basic Information** включите тоггл **"Use Public Client OAuth"** (PKCE, без client_secret)
-4. **OAuth Redirect URL:** `http://localhost:3000`
-5. **Scopes:** добавьте `meeting:write:meeting`
-6. Скопируйте **Public Client ID**
-
 ## Первый запуск
 
-1. Запустите приложение — появится иконка в menu bar
-2. Введите **Public Client ID** в поле настроек (или в Onboarding)
-3. Нажмите **«Войти в Zoom»** — откроется браузер для авторизации
-4. После авторизации следуйте инструкции активации Service:
+1. Запустите приложение — появится иконка **Z** в menu bar
+2. Нажмите **«Войти в Zoom»** — откроется браузер для авторизации
+3. После авторизации включите Service в системных настройках:
    - **Системные настройки → Клавиатура → Сочетания клавиш → Службы → Текст**
    - Включите **«Создать Zoom-встречу»**
-   - Опционально задайте горячую клавишу (например `⌘⇧Z`)
 
 ## Использование
 
 **Через контекстное меню:**
 1. Поставьте курсор в любое текстовое поле
 2. Правый клик → **Службы → Создать Zoom-встречу**
-3. Ссылка вставлена автоматически и скопирована в буфер
+3. Ссылка вставлена автоматически
 
 **Через menu bar:**
-1. Нажмите иконку `⬤` в menu bar
-2. **Создать встречу** — ссылка копируется в буфер
-3. Вставьте вручную `⌘V`
-
-## Сборка релиза
-
-### Подготовка
-
-```bash
-# Сохраните учётные данные нотарификации
-xcrun notarytool store-credentials "AC_PASSWORD" \
-  --apple-id "your@email.com" \
-  --team-id "XXXXXXXXXX" \
-  --password "xxxx-xxxx-xxxx-xxxx"   # App-Specific Password с appleid.apple.com
-
-# Вставьте Team ID в ExportOptions.plist
-```
-
-### Сборка
-
-```bash
-./build.sh
-# Результат: build/ZoomQuickMeeting.dmg
-```
-
-Скрипт выполняет:
-1. `xcodebuild archive` — сборка Release
-2. `xcodebuild -exportArchive` — подписание Developer ID
-3. `xcrun notarytool submit` — нотарификация Apple
-4. `xcrun stapler staple` — прикрепление тикета
-5. `scripts/make-dmg.sh` — упаковка в DMG
+1. Нажмите иконку **Z** в menu bar
+2. **Создать встречу** — ссылка копируется в буфер обмена
 
 ## Архитектура
 
@@ -114,15 +69,13 @@ ZoomQuickMeeting/
 │   ├── ZoomQuickMeetingApp.swift   # @main entry
 │   └── AppDelegate.swift           # NSService handler + menu bar
 ├── Views/
-│   ├── OnboardingView.swift        # Вход + активация Service
-│   └── SettingsView.swift          # 4 вкладки настроек
+│   └── SettingsView.swift          # Настройки
 ├── Services/
 │   ├── OAuthManager.swift          # PKCE OAuth 2.0 flow
 │   ├── LocalCallbackServer.swift   # HTTP-сервер localhost:3000
 │   ├── ZoomAPIClient.swift         # Zoom REST API v2
 │   ├── KeychainManager.swift       # Хранение токенов
-│   ├── TextInsertionService.swift  # CGEvent ⌘V simulation
-│   └── ErrorHandler.swift          # Централизованная обработка ошибок
+│   └── ErrorHandler.swift          # Обработка ошибок
 └── Models/
     ├── OAuthToken.swift
     ├── ZoomMeeting.swift
@@ -131,12 +84,20 @@ ZoomQuickMeeting/
 
 ## Безопасность
 
-- **PKCE OAuth** — без client_secret, каждый пользователь использует свой Zoom App
+- **PKCE OAuth 2.0** — без client_secret, авторизация напрямую с zoom.us
 - **Keychain** — `kSecAttrAccessibleWhenUnlockedThisDeviceOnly`, токены не синхронизируются через iCloud
 - **App Sandbox** — только `network.client` + `network.server` (для localhost OAuth)
-- **Локальный OAuth-сервер** — слушает только `127.0.0.1:3000`, недоступен извне
-- **Hardened Runtime** + нотарификация Apple
+- **Локальный OAuth-сервер** — слушает только `127.0.0.1:3000`, недоступен из сети
+
+## Сборка релиза
+
+Требуется Developer ID (Apple Developer Program) и настроенный `notarytool`:
+
+```bash
+./build.sh
+# Результат: build/ZoomQuickMeeting.dmg (подписан + нотаризован)
+```
 
 ## Лицензия
 
-MIT — делайте что хотите, attribution appreciated.
+MIT
