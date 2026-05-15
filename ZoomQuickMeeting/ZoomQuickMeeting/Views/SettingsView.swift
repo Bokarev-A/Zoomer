@@ -32,31 +32,66 @@ private enum SettingsSection: CaseIterable, Identifiable {
 
 struct SettingsView: View {
     @State private var selection: SettingsSection = .account
-    // Фиксируем сайдбар открытым — по умолчанию NavigationSplitView может его скрыть
-    @State private var columnVisibility: NavigationSplitViewVisibility = .all
 
     var body: some View {
-        NavigationSplitView(columnVisibility: $columnVisibility) {
-            List(SettingsSection.allCases, selection: $selection) { section in
-                Label(section.label, systemImage: section.icon)
-                    .tag(section)
-            }
-            .listStyle(.sidebar)
-            .navigationSplitViewColumnWidth(min: 170, ideal: 185, max: 200)
-        } detail: {
-            Group {
-                switch selection {
-                case .account: AccountTab()
-                case .meeting: MeetingTab()
-                case .format:  FormatTab()
-                case .setup:   ServiceSetupView()
-                case .about:   AboutTab()
-                }
-            }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        HStack(spacing: 0) {
+            // Сайдбар — всегда виден, без кнопки скрытия
+            sidebar
+            Divider()
+            // Контент
+            detail
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .navigationSplitViewStyle(.balanced)
-        .frame(width: 600, height: 400)
+        .frame(width: 800, height: 600)
+    }
+
+    private var sidebar: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            ForEach(SettingsSection.allCases) { section in
+                SidebarItem(
+                    label: section.label,
+                    icon: section.icon,
+                    isSelected: selection == section
+                ) { selection = section }
+            }
+            Spacer()
+        }
+        .padding(8)
+        .frame(width: 200)
+        .background(Color(NSColor.controlBackgroundColor))
+    }
+
+    @ViewBuilder
+    private var detail: some View {
+        switch selection {
+        case .account: AccountTab()
+        case .meeting: MeetingTab()
+        case .format:  FormatTab()
+        case .setup:   ServiceSetupView()
+        case .about:   AboutTab()
+        }
+    }
+}
+
+private struct SidebarItem: View {
+    let label: String
+    let icon: String
+    let isSelected: Bool
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Label(label, systemImage: icon)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 7)
+                .background(
+                    isSelected ? Color.accentColor : Color.clear,
+                    in: RoundedRectangle(cornerRadius: 6)
+                )
+                .foregroundStyle(isSelected ? .white : .primary)
+        }
+        .buttonStyle(.plain)
     }
 }
 
