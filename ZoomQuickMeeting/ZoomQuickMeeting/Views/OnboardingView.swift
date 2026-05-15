@@ -147,9 +147,7 @@ struct ServiceSetupView: View {
 
                 HStack(spacing: 12) {
                     Button("Открыть Системные настройки") {
-                        NSWorkspace.shared.open(
-                            URL(string: "x-apple.systempreferences:com.apple.preference.keyboard?Shortcuts")!
-                        )
+                        openServicesSettings()
                     }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
@@ -166,6 +164,14 @@ struct ServiceSetupView: View {
             .frame(maxWidth: .infinity)
         }
     }
+}
+
+// MARK: - Открыть настройки Клавиатуры (раздел Сочетания клавиш)
+
+private func openServicesSettings() {
+    NSWorkspace.shared.open(
+        URL(string: "x-apple.systempreferences:com.apple.preference.keyboard?Shortcuts")!
+    )
 }
 
 // MARK: - Вспомогательный компонент
