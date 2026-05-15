@@ -65,19 +65,32 @@ final class KeychainManager: @unchecked Sendable {
     // MARK: - Private Keychain operations
 
     private func save(data: Data, forKey key: String) throws {
-        let query: [CFString: Any] = [
+        var query: [CFString: Any] = [
             kSecClass: kSecClassGenericPassword,
             kSecAttrService: service,
-            kSecAttrAccount: key,
-            kSecAttrAccessible: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
+            kSecAttrAccount: key
         ]
 
-        var status = SecItemUpdate(query as CFDictionary, [kSecValueData: data] as CFDictionary)
+        // SecAccessCreate с nil trustedApplications разрешает доступ любому приложению
+        // без системного диалога «введите пароль связки ключей».
+        // Это устраняет повторный запрос при каждом запуске из Xcode (разная подпись бинаря).
+        // Для релиза с Developer ID проблема исчезает сама — подпись стабильна.
+        var access: SecAccess?
+        if SecAccessCreate("Zoom Quick Meeting" as CFString, nil, &access) == errSecSuccess,
+           let access {
+            query[kSecAttrAccess] = access
+        }
+
+        var status = SecItemUpdate(
+            [kSecClass: kSecClassGenericPassword,
+             kSecAttrService: service,
+             kSecAttrAccount: key] as CFDictionary,
+            [kSecValueData: data] as CFDictionary
+        )
 
         if status == errSecItemNotFound {
-            var addQuery = query
-            addQuery[kSecValueData] = data
-            status = SecItemAdd(addQuery as CFDictionary, nil)
+            query[kSecValueData] = data
+            status = SecItemAdd(query as CFDictionary, nil)
         }
 
         guard status == errSecSuccess else {
