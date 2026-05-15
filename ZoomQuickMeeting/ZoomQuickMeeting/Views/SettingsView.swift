@@ -1,4 +1,5 @@
 import SwiftUI
+import ServiceManagement
 
 // MARK: - Навигация
 
@@ -104,6 +105,8 @@ private struct AccountTab: View {
     @State private var isLoadingProfile = false
     @State private var profileError: String?
     @State private var showDeveloperSettings = false
+    @State private var launchAtLogin = (SMAppService.mainApp.status == .enabled)
+    @State private var launchAtLoginError: String?
 
     var body: some View {
         Form {
@@ -124,6 +127,29 @@ private struct AccountTab: View {
                 }
             }
 
+            Section {
+                Toggle("Запускать при входе в систему", isOn: $launchAtLogin)
+                    .onChange(of: launchAtLogin) { enabled in
+                        setLaunchAtLogin(enabled)
+                    }
+                if let err = launchAtLoginError {
+                    Text(err).font(.caption).foregroundStyle(.orange)
+                }
+                if SMAppService.mainApp.status == .requiresApproval {
+                    HStack {
+                        Text("Требуется разрешение в Настройках")
+                            .font(.caption).foregroundStyle(.secondary)
+                        Button("Открыть") {
+                            SMAppService.openSystemSettingsLoginItems()
+                        }
+                        .font(.caption)
+                        .buttonStyle(.borderless)
+                    }
+                }
+            } header: {
+                Text("Приложение")
+            }
+
             // Скрытый раздел для разработчиков / форков
             Section {
                 DisclosureGroup("Для разработчиков", isExpanded: $showDeveloperSettings) {
@@ -140,6 +166,21 @@ private struct AccountTab: View {
         }
         .formStyle(.grouped)
         .task(id: oauthManager.isAuthenticated) { await loadProfile() }
+    }
+
+    private func setLaunchAtLogin(_ enabled: Bool) {
+        launchAtLoginError = nil
+        do {
+            if enabled {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+            launchAtLogin = (SMAppService.mainApp.status == .enabled)
+        } catch {
+            launchAtLoginError = error.localizedDescription
+            launchAtLogin = (SMAppService.mainApp.status == .enabled)
+        }
     }
 
     @ViewBuilder

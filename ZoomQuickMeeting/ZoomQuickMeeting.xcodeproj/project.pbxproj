@@ -13,6 +13,7 @@
 		216D394016956273F09918FA /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9098A6B66884269567CA4090 /* InfoPlist.strings */; };
 		28A61FFCE249362255D9E119 /* ZoomMeeting.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40CBF2179F770F324452ADB6 /* ZoomMeeting.swift */; };
 		4822E211AF31EB6716A54636 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FBD40241F90E9A1A25F0B50 /* Constants.swift */; };
+		4D516D1FAF33EB1B5413CBE0 /* ServiceManagement.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D3314FBDD0F830CEA5611A00 /* ServiceManagement.framework */; };
 		5A584B32702FA0825098361F /* MockURLProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E3C4CC3975AEF408D6274B5 /* MockURLProtocol.swift */; };
 		82E4F8698CE584246937CD9E /* KeychainManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 187BA34394067485942FD42B /* KeychainManager.swift */; };
 		85FE9C02C69DE0DF22DC068B /* OAuthManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBE0436CB056415C4D740957 /* OAuthManagerTests.swift */; };
@@ -65,6 +66,7 @@
 		AC43DD4965A5D19654FE3F87 /* TextInsertionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextInsertionService.swift; sourceTree = "<group>"; };
 		B2CC7C81283AB3FEA8001B39 /* CryptoKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = CryptoKit.framework; sourceTree = "<group>"; };
 		B653816F98F04E968C65A30D /* ru */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D3314FBDD0F830CEA5611A00 /* ServiceManagement.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = ServiceManagement.framework; sourceTree = "<group>"; };
 		D5C14908CE7534310882A1B4 /* ErrorHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ErrorHandler.swift; sourceTree = "<group>"; };
 		EBE0436CB056415C4D740957 /* OAuthManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OAuthManagerTests.swift; sourceTree = "<group>"; };
 		F863CA32B399D92C29153846 /* ZoomQuickMeetingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZoomQuickMeetingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -76,6 +78,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				EF18F0FD14500C97B6248007 /* CryptoKit.framework in Frameworks */,
+				4D516D1FAF33EB1B5413CBE0 /* ServiceManagement.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -160,6 +163,7 @@
 			isa = PBXGroup;
 			children = (
 				B2CC7C81283AB3FEA8001B39 /* CryptoKit.framework */,
+				D3314FBDD0F830CEA5611A00 /* ServiceManagement.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";

@@ -30,6 +30,8 @@ targets:
     dependencies:
       - framework: CryptoKit.framework
         embed: false
+      - framework: ServiceManagement.framework
+        embed: false
 
   ZoomQuickMeetingTests:
     type: bundle.unit-test
