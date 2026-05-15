@@ -147,15 +147,9 @@ struct ServiceSetupView: View {
 
                 HStack(spacing: 12) {
                     Button("Открыть Системные настройки") {
-                        // Пробуем открыть прямо на вкладке Службы, иначе на Клавиатуре
-                        let urls = [
-                            "x-apple.systempreferences:com.apple.preference.keyboard?Services",
-                            "x-apple.systempreferences:com.apple.preference.keyboard"
-                        ]
-                        for urlString in urls {
-                            if let url = URL(string: urlString),
-                               NSWorkspace.shared.open(url) { break }
-                        }
+                        NSWorkspace.shared.open(
+                            URL(string: "x-apple.systempreferences:com.apple.preference.keyboard?Shortcuts")!
+                        )
                     }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
