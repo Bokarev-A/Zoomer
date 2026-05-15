@@ -12,8 +12,10 @@
     <string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
+    <key>CFBundleDisplayName</key>
+    <string>Zoomer</string>
     <key>CFBundleName</key>
-    <string>$(PRODUCT_NAME)</string>
+    <string>Zoomer</string>
     <key>CFBundlePackageType</key>
     <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
     <key>CFBundleShortVersionString</key>
@@ -43,7 +45,7 @@
             <key>NSMessage</key>
             <string>createZoomMeeting</string>
             <key>NSPortName</key>
-            <string>ZoomQuickMeeting</string>
+            <string>Zoomer</string>
             <key>NSReturnTypes</key>
             <array>
                 <string>NSStringPboardType</string>

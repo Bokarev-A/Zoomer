@@ -46,14 +46,14 @@ final class ErrorHandler {
              KeychainError.itemNotFound:
             notify(
                 title: L("Требуется вход"),
-                body: L("Сессия истекла. Откройте Zoom Quick Meeting для повторного входа.")
+                body: L("Сессия истекла. Откройте Zoomer для повторного входа.")
             )
             openSettingsIfNeeded()
 
         // Всё остальное
         default:
             notify(
-                title: "Zoom Quick Meeting",
+                title: "Zoomer",
                 body: error.localizedDescription
             )
         }

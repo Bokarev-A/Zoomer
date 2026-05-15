@@ -347,7 +347,7 @@ private struct AboutTab: View {
                 .foregroundStyle(.blue)
 
             VStack(spacing: 4) {
-                Text("Zoom Quick Meeting").font(.title2).bold()
+                Text("Zoomer").font(.title2).bold()
                 Text("Версия \(appVersion)").foregroundStyle(.secondary)
             }
 

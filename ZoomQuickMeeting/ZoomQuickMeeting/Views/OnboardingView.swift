@@ -35,7 +35,7 @@ private struct LoginView: View {
 
             // Заголовок
             VStack(spacing: 8) {
-                Text("Zoom Quick Meeting")
+                Text("Zoomer")
                     .font(.title).bold()
                 Text("Создавайте встречи мгновенно —\nправый клик в любом текстовом поле")
                     .font(.subheadline)

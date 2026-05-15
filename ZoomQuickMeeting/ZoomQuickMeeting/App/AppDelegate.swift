@@ -40,7 +40,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         error: AutoreleasingUnsafeMutablePointer<NSString?>
     ) {
         guard OAuthManager.shared.isAuthenticated else {
-            error.pointee = L("Zoom Quick Meeting: требуется авторизация") as NSString
+            error.pointee = L("Zoomer: требуется авторизация") as NSString
             openSettings()
             return
         }
@@ -86,7 +86,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             ErrorHandler.shared.handle(err, openSettingsIfNeeded: openSettings)
         } else {
             error.pointee = L("Превышено время ожидания ответа от Zoom") as NSString
-            notify(title: "Zoom Quick Meeting", body: L("Превышено время ожидания ответа от Zoom"))
+            notify(title: "Zoomer", body: L("Превышено время ожидания ответа от Zoom"))
         }
     }
 
@@ -102,7 +102,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let name = isCreatingMeeting ? "arrow.triangle.2.circlepath" : "video.circle"
         statusItem?.button?.image = NSImage(
             systemSymbolName: name,
-            accessibilityDescription: "Zoom Quick Meeting"
+            accessibilityDescription: "Zoomer"
         )
     }
 
@@ -208,7 +208,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             backing: .buffered,
             defer: false
         )
-        window.title = "Zoom Quick Meeting"
+        window.title = "Zoomer"
         window.center()
         window.contentView = NSHostingView(rootView: view)
         window.isReleasedWhenClosed = false

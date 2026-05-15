@@ -76,7 +76,7 @@ final class KeychainManager: @unchecked Sendable {
         // Это устраняет повторный запрос при каждом запуске из Xcode (разная подпись бинаря).
         // Для релиза с Developer ID проблема исчезает сама — подпись стабильна.
         var access: SecAccess?
-        if SecAccessCreate("Zoom Quick Meeting" as CFString, nil, &access) == errSecSuccess,
+        if SecAccessCreate("Zoomer" as CFString, nil, &access) == errSecSuccess,
            let access {
             query[kSecAttrAccess] = access
         }

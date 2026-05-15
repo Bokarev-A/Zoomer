@@ -133,11 +133,11 @@ final class LocalCallbackServer: @unchecked Sendable {
         let html = """
         <!DOCTYPE html>
         <html>
-        <head><meta charset="utf-8"><title>Zoom Quick Meeting</title></head>
+        <head><meta charset="utf-8"><title>Zoomer</title></head>
         <body style="font-family:-apple-system;text-align:center;padding:60px;background:#1a1a1a;color:#fff">
         <h1 style="font-size:48px">✅</h1>
         <h2>Авторизация успешна</h2>
-        <p style="color:#aaa">Вернитесь в приложение Zoom Quick Meeting.<br>Это окно можно закрыть.</p>
+        <p style="color:#aaa">Вернитесь в приложение Zoomer.<br>Это окно можно закрыть.</p>
         <script>setTimeout(()=>window.close(),2000)</script>
         </body>
         </html>

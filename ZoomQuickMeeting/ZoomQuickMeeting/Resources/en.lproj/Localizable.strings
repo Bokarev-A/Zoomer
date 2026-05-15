@@ -1,7 +1,7 @@
 /* App general */
-"Zoom Quick Meeting" = "Zoom Quick Meeting";
+"Zoomer" = "Zoomer";
 "Zoom-встреча создана" = "Zoom meeting created";
-"Zoom Quick Meeting: требуется авторизация" = "Zoom Quick Meeting: Authorization required";
+"Zoomer: требуется авторизация" = "Zoomer: Authorization required";
 "Превышено время ожидания ответа от Zoom" = "Zoom API request timed out";
 
 /* Menu bar */
@@ -99,5 +99,5 @@
 "Ошибка сервера Zoom" = "Zoom Server Error";
 "Сервер Zoom вернул ошибку. Попробуйте позже." = "Zoom server returned an error. Please try again later.";
 "Требуется вход" = "Sign In Required";
-"Сессия истекла. Откройте Zoom Quick Meeting для повторного входа." = "Session expired. Open Zoom Quick Meeting to sign in again.";
+"Сессия истекла. Откройте Zoomer для повторного входа." = "Session expired. Open Zoomer to sign in again.";
 "⚠️ Не удалось создать Zoom-встречу" = "⚠️ Failed to create Zoom meeting";
